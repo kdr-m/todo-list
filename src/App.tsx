@@ -20,6 +20,9 @@ import styles from './App.module.css'
 import TaskActions from './components/TaskActions/TaskActions'
 import Toast from './components/Toast/Toast'
 
+import TaskGroup from './components/TaskGroup/TaskGroup'
+import { groupTasksByDate, sortTasksByDate, sortCompletedTasks } from './utils/tasks'
+
 const viewTitles: Record<View, string> = {
   all: 'Все задачи',
   today: 'Сегодняшние задачи',
@@ -49,10 +52,10 @@ function App() {
   }).format(new Date())
 
   const activeTasks = tasks.filter((task) => !task.completed)
+  const todayTasks = sortTasksByDate(activeTasks.filter((task) => task.dueDate === today))
+  const completedTasks = sortCompletedTasks(tasks.filter((task) => task.completed))
 
-  const todayTasks = activeTasks.filter((task) => task.dueDate === today)
-
-  const completedTasks = tasks.filter((task) => task.completed)
+  const taskGroups = groupTasksByDate(activeTasks, today)
 
   const visibleTasks = {
     all: activeTasks,
@@ -142,7 +145,22 @@ function App() {
             )}
           </div>
 
-          {view !== 'calendar' && visibleTasks.length > 0 && (
+          {view === 'all' && taskGroups.length > 0 && (
+            <div className={styles.taskGroups}>
+              {taskGroups.map((group) => (
+                <TaskGroup
+                  key={group.id}
+                  title={group.title}
+                  tasks={group.tasks}
+                  isOverdue={group.id === 'overdue'}
+                  onToggle={toggleTask}
+                  onMenu={setActionTaskId}
+                />
+              ))}
+            </div>
+          )}
+
+          {(view === 'today' || view === 'completed') && visibleTasks.length > 0 && (
             <TaskList tasks={visibleTasks} onToggle={toggleTask} onMenu={setActionTaskId} />
           )}
 

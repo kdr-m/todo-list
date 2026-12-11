@@ -1,10 +1,8 @@
 import { useId, useState } from 'react'
-
 import { CalendarDays, Check, ChevronDown, EllipsisVertical } from 'lucide-react'
-
 import type { Task } from '../../types/task'
-
 import styles from './TaskCard.module.css'
+import { formatTaskDate, getLocalDate } from '../../utils/date'
 
 interface TaskCardProps {
   task: Task
@@ -18,12 +16,9 @@ function TaskCard({ task, onToggle, onMenu }: TaskCardProps) {
   const checkboxId = useId()
   const detailsId = useId()
 
-  const formattedDate = task.dueDate
-    ? new Intl.DateTimeFormat('ru-RU', {
-        day: 'numeric',
-        month: 'short',
-      }).format(new Date(`${task.dueDate}T00:00:00`))
-    : null
+  const formattedDate = task.dueDate ? formatTaskDate(task.dueDate) : null
+
+  const isOverdue = !task.completed && task.dueDate !== null && task.dueDate < getLocalDate()
 
   return (
     <article className={`${styles.card} ${task.completed ? styles.completed : ''}`}>
@@ -60,7 +55,7 @@ function TaskCard({ task, onToggle, onMenu }: TaskCardProps) {
       </button>
 
       {formattedDate && (
-        <div className={styles.date}>
+        <div className={`${styles.date} ${isOverdue ? styles.overdueDate : ''}`}>
           <CalendarDays size={15} aria-hidden="true" />
 
           <time dateTime={task.dueDate ?? undefined}>

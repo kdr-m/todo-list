@@ -215,4 +215,9 @@
   .title {
     font-size: var(--font-size-md);
   }
+
+  .overdueDate {
+    color: var(--color-danger);
+    font-weight: var(--font-weight-medium);
+  }
 }
