@@ -14,3 +14,5 @@ export interface Task {
   updatedAt: string
   completedAt: string | null
 }
+
+export type TaskDraft = Pick<Task, 'title' | 'description' | 'dueDate' | 'dueTime'>

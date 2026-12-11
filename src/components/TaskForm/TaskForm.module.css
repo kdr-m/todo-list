@@ -1,0 +1,165 @@
+.dialog {
+  position: fixed;
+  inset: auto 0 0;
+
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  max-height: 90dvh;
+
+  margin: 0 auto;
+  padding: var(--space-6);
+
+  overflow-y: auto;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xxl) var(--radius-xxl) 0 0;
+
+  background: linear-gradient(145deg, #ffffff, #f5f2ff);
+
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.dialog::backdrop {
+  background: rgba(63, 75, 115, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  margin-bottom: var(--space-6);
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.closeButton {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border: none;
+  border-radius: var(--radius-md);
+
+  background: var(--color-surface);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  min-width: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.required {
+  color: var(--color-danger);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+
+  padding: var(--space-3);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  background: var(--color-white);
+
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-regular);
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(105, 101, 217, 0.15);
+}
+
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.dateFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.error {
+  margin-top: calc(-1 * var(--space-3));
+
+  color: var(--color-danger);
+  font-size: var(--font-size-xs);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-3);
+
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 380px) {
+  .dialog {
+    padding: var(--space-4);
+  }
+
+  .dateFields {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1025px) {
+  .dialog {
+    inset: 24px 24px 24px auto;
+
+    width: 440px;
+    max-width: calc(100% - 48px);
+    max-height: calc(100dvh - 48px);
+    height: auto;
+
+    margin: 0;
+
+    border-radius: var(--radius-xl);
+  }
+}

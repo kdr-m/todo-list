@@ -8,6 +8,7 @@ import styles from './Navigation.module.css'
 interface NavigationProps {
   view: View
   onViewChange: (view: View) => void
+  onCreate: () => void
 }
 
 const navigationItems = [
@@ -33,7 +34,7 @@ const navigationItems = [
   },
 ] as const
 
-function Navigation({ view, onViewChange }: NavigationProps) {
+function Navigation({ view, onViewChange, onCreate }: NavigationProps) {
   return (
     <>
       <aside className={styles.sidebar}>
@@ -81,7 +82,7 @@ function Navigation({ view, onViewChange }: NavigationProps) {
           <span>Главная</span>
         </button>
 
-        <button className={styles.createItem} type="button" disabled>
+        <button className={styles.createItem} type="button" onClick={onCreate}>
           <span className={styles.createIcon}>
             <Plus size={26} aria-hidden="true" />
           </span>
