@@ -18,6 +18,7 @@ import type { Task, TaskDraft } from './types/task'
 
 import styles from './App.module.css'
 import TaskActions from './components/TaskActions/TaskActions'
+import Toast from './components/Toast/Toast'
 
 const viewTitles: Record<View, string> = {
   all: 'Все задачи',
@@ -37,7 +38,7 @@ function App() {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
   const [actionTaskId, setActionTaskId] = useState<string | null>(null)
-  const { tasks, addTask, toggleTask, updateTask, deleteTask } = useTasks()
+  const { tasks, addTask, toggleTask, updateTask, deleteTask, notice, dismissNotice } = useTasks()
   const actionTask = tasks.find((task) => task.id === actionTaskId)
   const today = getLocalDate()
 
@@ -189,6 +190,7 @@ function App() {
           onClose={() => setActionTaskId(null)}
         />
       )}
+      {notice && <Toast notice={notice} onClose={dismissNotice} />}
     </div>
   )
 }

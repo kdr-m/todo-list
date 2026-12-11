@@ -1,9 +1,62 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import type { Task, TaskDraft } from '../types/task'
+import type { ToastMessage } from '../types/toast'
+
+import { loadTasks, saveTasks } from '../utils/storage'
 
 export function useTasks() {
-  const [tasks, setTasks] = useState<Task[]>([])
+  const [data, setData] = useState(loadTasks)
+
+  const [saveNotice, setSaveNotice] = useState<ToastMessage | null>(null)
+
+  const tasks = data.tasks
+
+  const notice: ToastMessage | null = data.error
+    ? {
+        type: 'error',
+        message: data.error,
+      }
+    : saveNotice
+
+  useEffect(() => {
+    if (saveNotice?.type !== 'success') return
+
+    const timeoutId = window.setTimeout(() => {
+      setSaveNotice(null)
+    }, 2500)
+
+    return () => {
+      window.clearTimeout(timeoutId)
+    }
+  }, [saveNotice])
+
+  function commitTasks(nextTasks: Task[]) {
+    setData({
+      tasks: nextTasks,
+      error: data.error,
+    })
+
+    if (data.error) return
+
+    try {
+      saveTasks(nextTasks)
+
+      setSaveNotice({
+        type: 'success',
+        message: 'Изменения сохранены',
+      })
+    } catch {
+      setSaveNotice({
+        type: 'error',
+        message: 'Не удалось сохранить изменения',
+      })
+    }
+  }
+
+  function dismissNotice() {
+    setSaveNotice(null)
+  }
 
   function addTask(draft: TaskDraft) {
     const now = new Date().toISOString()
@@ -27,56 +80,58 @@ export function useTasks() {
       completedAt: null,
     }
 
-    setTasks((previousTasks) => [...previousTasks, newTask])
+    commitTasks([...tasks, newTask])
   }
 
   function toggleTask(id: string) {
     const now = new Date().toISOString()
 
-    setTasks((previousTasks) =>
-      previousTasks.map((task) => {
-        if (task.id !== id) {
-          return task
-        }
+    const nextTasks = tasks.map((task) => {
+      if (task.id !== id) {
+        return task
+      }
 
-        const completed = !task.completed
+      const completed = !task.completed
 
-        return {
-          ...task,
-          completed,
-          updatedAt: now,
-          completedAt: completed ? now : null,
-        }
-      }),
-    )
+      return {
+        ...task,
+        completed,
+        updatedAt: now,
+        completedAt: completed ? now : null,
+      }
+    })
+
+    commitTasks(nextTasks)
   }
 
   function updateTask(id: string, draft: TaskDraft) {
     const now = new Date().toISOString()
 
-    setTasks((previousTasks) =>
-      previousTasks.map((task) => {
-        if (task.id !== id) {
-          return task
-        }
+    const nextTasks = tasks.map((task) => {
+      if (task.id !== id) {
+        return task
+      }
 
-        return {
-          ...task,
+      return {
+        ...task,
 
-          title: draft.title.trim(),
-          description: draft.description.trim(),
+        title: draft.title.trim(),
+        description: draft.description.trim(),
 
-          dueDate: draft.dueDate,
-          dueTime: draft.dueDate ? draft.dueTime : null,
+        dueDate: draft.dueDate,
+        dueTime: draft.dueDate ? draft.dueTime : null,
 
-          updatedAt: now,
-        }
-      }),
-    )
+        updatedAt: now,
+      }
+    })
+
+    commitTasks(nextTasks)
   }
 
   function deleteTask(id: string) {
-    setTasks((previousTasks) => previousTasks.filter((task) => task.id !== id))
+    const nextTasks = tasks.filter((task) => task.id !== id)
+
+    commitTasks(nextTasks)
   }
 
   return {
@@ -85,5 +140,7 @@ export function useTasks() {
     toggleTask,
     updateTask,
     deleteTask,
+    notice,
+    dismissNotice,
   }
 }
