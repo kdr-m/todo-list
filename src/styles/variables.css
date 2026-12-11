@@ -1,0 +1,89 @@
+:root {
+  /* Typography */
+  --font-family: 'Manrope', sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-xxl: 32px;
+
+  /* Base colors */
+  --color-background: #f8faff;
+  --color-surface: #e9eefb;
+  --color-blue-light: #d6e3ff;
+  --color-blue-muted: #8ea1c7;
+  --color-lavender: #e6d8ff;
+  --color-pink: #ffd8ee;
+  --color-primary: #3f4b73;
+  --color-white: #ffffff;
+
+  /* Text colors */
+  --color-text-primary: #3f4b73;
+  --color-text-secondary: #65708b;
+  --color-text-muted: #727d97;
+
+  /* Accent colors */
+  --color-accent: #6965d9;
+  --color-accent-blue: #729bf5;
+  --color-accent-purple: #a78bf5;
+
+  /* Status colors */
+  --color-success: #278657;
+  --color-success-light: #e3f7eb;
+  --color-danger: #c84b76;
+  --color-danger-light: #ffe4ed;
+
+  /* Borders and surfaces */
+  --color-border: rgba(142, 161, 199, 0.25);
+  --color-card: rgba(255, 255, 255, 0.75);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(110deg, #729bf5 0%, #9c8bf5 55%, #d8a5ee 100%);
+
+  --gradient-soft: linear-gradient(120deg, #d6e3ff 0%, #e6d8ff 55%, #ffd8ee 100%);
+
+  --gradient-progress: linear-gradient(120deg, #90b8ff 0%, #b5a2f6 55%, #f5b5df 100%);
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Border radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-xxl: 32px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(63, 75, 115, 0.06);
+  --shadow-md: 0 6px 20px rgba(63, 75, 115, 0.09);
+  --shadow-lg: 0 12px 40px rgba(63, 75, 115, 0.12);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+
+  /* Layout */
+  --sidebar-width: 240px;
+  --details-width: 300px;
+  --bottom-nav-height: 76px;
+  --content-max-width: 1600px;
+}
