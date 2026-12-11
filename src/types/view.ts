@@ -1,0 +1,1 @@
+export type View = 'all' | 'today' | 'completed' | 'calendar'
