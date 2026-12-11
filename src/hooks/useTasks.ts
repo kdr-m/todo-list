@@ -51,9 +51,39 @@ export function useTasks() {
     )
   }
 
+  function updateTask(id: string, draft: TaskDraft) {
+    const now = new Date().toISOString()
+
+    setTasks((previousTasks) =>
+      previousTasks.map((task) => {
+        if (task.id !== id) {
+          return task
+        }
+
+        return {
+          ...task,
+
+          title: draft.title.trim(),
+          description: draft.description.trim(),
+
+          dueDate: draft.dueDate,
+          dueTime: draft.dueDate ? draft.dueTime : null,
+
+          updatedAt: now,
+        }
+      }),
+    )
+  }
+
+  function deleteTask(id: string) {
+    setTasks((previousTasks) => previousTasks.filter((task) => task.id !== id))
+  }
+
   return {
     tasks,
     addTask,
     toggleTask,
+    updateTask,
+    deleteTask,
   }
 }

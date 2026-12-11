@@ -2,23 +2,24 @@ import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { X, Check } from 'lucide-react'
 import Button from '../Button/Button'
-import type { TaskDraft } from '../../types/task'
+import type { Task, TaskDraft } from '../../types/task'
 import styles from './TaskForm.module.css'
 
 interface TaskFormProps {
   initialDate?: string
+  task?: Task
   onSave: (draft: TaskDraft) => void
   onClose: () => void
 }
 
-function TaskForm({ initialDate = '', onSave, onClose }: TaskFormProps) {
+function TaskForm({ initialDate = '', task, onSave, onClose }: TaskFormProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
-
-  const [title, setTitle] = useState('')
-  const [description, setDescription] = useState('')
-  const [dueDate, setDueDate] = useState(initialDate)
-  const [dueTime, setDueTime] = useState('')
+  const [title, setTitle] = useState(task?.title ?? '')
+  const [description, setDescription] = useState(task?.description ?? '')
+  const [dueDate, setDueDate] = useState(task ? (task.dueDate ?? '') : initialDate)
+  const [dueTime, setDueTime] = useState(task?.dueTime ?? '')
   const [error, setError] = useState('')
+  const isEditing = Boolean(task)
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -70,7 +71,7 @@ function TaskForm({ initialDate = '', onSave, onClose }: TaskFormProps) {
     >
       <div className={styles.header}>
         <h2 id="task-form-title" className={styles.title}>
-          Новая задача
+          {isEditing ? 'Редактирование задачи' : 'Новая задача'}
         </h2>
 
         <button
@@ -156,7 +157,8 @@ function TaskForm({ initialDate = '', onSave, onClose }: TaskFormProps) {
 
           <Button type="submit">
             <Check size={18} aria-hidden="true" />
-            Создать задачу
+
+            {isEditing ? 'Сохранить изменения' : 'Создать задачу'}
           </Button>
         </div>
       </form>
