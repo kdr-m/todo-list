@@ -71,6 +71,16 @@
   min-width: 0;
 }
 
+.workspaceHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+
+  margin-bottom: var(--space-4);
+}
+
 .title {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
@@ -82,7 +92,7 @@
 @media (min-width: 481px) {
   .app {
     padding: var(--space-6);
-    padding-bottom: calc(var(--bottom-nav-height) + 40px);
+    padding-bottom: calc(var(--bottom-nav-height) + 40px + env(safe-area-inset-bottom, 0px));
   }
 
   .logo {
@@ -95,6 +105,22 @@
 
   .filter {
     font-size: var(--font-size-sm);
+  }
+}
+
+/* Compact mobile screens */
+
+@media (max-width: 1024px) and (max-height: 700px) {
+  .header {
+    margin-bottom: var(--space-3);
+  }
+
+  .filters {
+    margin-bottom: var(--space-3);
+  }
+
+  .workspaceHeader {
+    margin-bottom: var(--space-3);
   }
 }
 
@@ -133,73 +159,11 @@
     box-shadow: var(--shadow-sm);
   }
 
+  .workspaceHeader {
+    margin-bottom: var(--space-6);
+  }
+
   .title {
     font-size: var(--font-size-xxl);
-  }
-
-  @media (max-width: 1024px) and (max-height: 700px) {
-    .header {
-      margin-bottom: var(--space-3);
-    }
-
-    .filters {
-      margin-bottom: var(--space-3);
-    }
-  }
-
-  .workspaceHeader {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-
-    margin-bottom: var(--space-4);
-  }
-
-  .createButton {
-    display: none;
-  }
-
-  @media (min-width: 1025px) {
-    .workspaceHeader {
-      margin-bottom: var(--space-6);
-    }
-
-    .createButton {
-      display: inline-flex;
-    }
-  }
-
-  @media (max-width: 1024px) and (max-height: 700px) {
-    .workspaceHeader {
-      margin-bottom: var(--space-2);
-    }
-  }
-
-  .workspaceHeader {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-3);
-
-    margin-bottom: var(--space-4);
-  }
-
-  @media (max-width: 1024px) {
-    .workspaceHeader .createButton {
-      display: none;
-    }
-  }
-
-  @media (min-width: 1025px) {
-    .workspaceHeader {
-      margin-bottom: var(--space-6);
-    }
-
-    .workspaceHeader .createButton {
-      display: inline-flex;
-    }
   }
 }

@@ -132,10 +132,12 @@ function App() {
             <h1 className={styles.title}>{viewTitles[view]}</h1>
 
             {visibleTasks.length > 0 && view !== 'completed' && view !== 'calendar' && (
-              <Button className={styles.createButton} onClick={openForm}>
-                <Plus size={18} aria-hidden="true" />
-                Создать задачу
-              </Button>
+              <div className="desktop-only">
+                <Button onClick={openForm}>
+                  <Plus size={18} aria-hidden="true" />
+                  Создать задачу
+                </Button>
+              </div>
             )}
           </div>
 
@@ -146,7 +148,7 @@ function App() {
           {view === 'all' && visibleTasks.length === 0 && (
             <EmptyState
               title={tasks.length ? 'Нет активных задач' : 'Пока нет задач'}
-              description="Добавь задачу, бы начать планировать день"
+              description="Добавь задачу, чтобы начать планировать день"
               onCreate={openForm}
             />
           )}

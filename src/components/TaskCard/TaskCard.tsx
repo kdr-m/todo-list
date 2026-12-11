@@ -1,4 +1,6 @@
-import { CalendarDays, Check, EllipsisVertical } from 'lucide-react'
+import { useId, useState } from 'react'
+
+import { CalendarDays, Check, ChevronDown, EllipsisVertical } from 'lucide-react'
 
 import type { Task } from '../../types/task'
 
@@ -11,6 +13,11 @@ interface TaskCardProps {
 }
 
 function TaskCard({ task, onToggle, onMenu }: TaskCardProps) {
+  const [isExpanded, setIsExpanded] = useState(false)
+
+  const checkboxId = useId()
+  const detailsId = useId()
+
   const formattedDate = task.dueDate
     ? new Intl.DateTimeFormat('ru-RU', {
         day: 'numeric',
@@ -22,18 +29,35 @@ function TaskCard({ task, onToggle, onMenu }: TaskCardProps) {
     <article className={`${styles.card} ${task.completed ? styles.completed : ''}`}>
       <label className={styles.taskContent}>
         <input
+          id={checkboxId}
+          name={`completed-${task.id}`}
           className={styles.input}
           type="checkbox"
           checked={task.completed}
+          aria-label={`Отметить задачу: ${task.title}`}
           onChange={() => onToggle(task.id)}
         />
 
         <span className={styles.checkbox} aria-hidden="true">
           {task.completed && <Check size={16} />}
         </span>
-
-        <span className={styles.title}>{task.title}</span>
       </label>
+
+      <button
+        className={styles.taskTitleButton}
+        type="button"
+        aria-expanded={isExpanded}
+        aria-controls={detailsId}
+        onClick={() => setIsExpanded((previous) => !previous)}
+      >
+        <span className={styles.title}>{task.title}</span>
+
+        <ChevronDown
+          size={17}
+          className={`${styles.chevron} ${isExpanded ? styles.chevronExpanded : ''}`}
+          aria-hidden="true"
+        />
+      </button>
 
       {formattedDate && (
         <div className={styles.date}>
@@ -55,6 +79,12 @@ function TaskCard({ task, onToggle, onMenu }: TaskCardProps) {
       >
         <EllipsisVertical size={20} aria-hidden="true" />
       </button>
+
+      <div id={detailsId} className={styles.details} hidden={!isExpanded}>
+        <h3 className={styles.detailsTitle}>Описание</h3>
+
+        <p className={styles.description}>{task.description || 'Описание не добавлено'}</p>
+      </div>
     </article>
   )
 }

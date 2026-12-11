@@ -100,3 +100,9 @@ img {
     scroll-behavior: auto !important;
   }
 }
+
+@media (max-width: 1024px) {
+  .desktop-only {
+    display: none;
+  }
+}
