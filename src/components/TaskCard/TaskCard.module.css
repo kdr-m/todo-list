@@ -1,0 +1,137 @@
+.card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+
+  min-height: 58px;
+  padding: var(--space-2) var(--space-3);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  background: var(--color-card);
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.taskContent {
+  position: relative;
+
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-3);
+
+  min-width: 0;
+  min-height: 44px;
+
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+
+  opacity: 0;
+}
+
+.checkbox {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 24px;
+  height: 24px;
+
+  border: 1.5px solid var(--color-blue-muted);
+  border-radius: var(--radius-sm);
+
+  background: var(--color-white);
+  color: var(--color-white);
+
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.input:checked + .checkbox {
+  border-color: transparent;
+  background: var(--gradient-primary);
+}
+
+.input:focus-visible + .checkbox {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.title {
+  min-width: 0;
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  overflow-wrap: anywhere;
+}
+
+.completed .title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.menuButton {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+
+  transition: background var(--transition-fast);
+}
+
+.menuButton:disabled {
+  opacity: 0.5;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--color-blue-muted);
+    box-shadow: var(--shadow-md);
+  }
+
+  .menuButton:hover:not(:disabled) {
+    background: var(--color-surface);
+  }
+}
+
+@media (max-width: 480px) {
+  .date {
+    order: 1;
+    flex-basis: 100%;
+    padding-left: 36px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .title {
+    font-size: var(--font-size-md);
+  }
+}

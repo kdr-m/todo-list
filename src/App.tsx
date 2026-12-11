@@ -1,11 +1,9 @@
 import { useState } from 'react'
-
 import logo from './assets/images/logo.svg'
 import Navigation from './components/Navigation/Navigation'
-
 import type { View } from './types/view'
-
 import styles from './App.module.css'
+import EmptyState from './components/EmptyState/EmptyState'
 
 const viewTitles: Record<View, string> = {
   all: 'Все задачи',
@@ -58,6 +56,22 @@ function App() {
 
         <section className={styles.workspace}>
           <h1 className={styles.title}>{viewTitles[view]}</h1>
+
+          {view === 'all' && <EmptyState onCreate={() => setView('all')} createDisabled />}
+
+          {view === 'today' && (
+            <EmptyState
+              title="На сегодня задач нет"
+              description="Самое время запланировать что-нибудь полезное"
+            />
+          )}
+
+          {view === 'completed' && (
+            <EmptyState
+              title="Пока нет выполненных задач"
+              description="Здесь будут отображаться твои завершённые задачи"
+            />
+          )}
         </section>
       </main>
     </div>
