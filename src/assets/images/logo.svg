@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 150" role="img" aria-labelledby="title"><title id="title">Логотип Todo</title><defs><linearGradient id="barrel" x1="-22" y1="-23" x2="24" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#8DA8F6"/><stop offset=".45" stop-color="#A6BAFF"/><stop offset=".76" stop-color="#C7ACF8"/><stop offset="1" stop-color="#E7B8EB"/></linearGradient>
+<linearGradient id="cap" x1="-22" y1="-58" x2="23" y2="-30" gradientUnits="userSpaceOnUse"><stop stop-color="#A0ADE9"/><stop offset=".48" stop-color="#7286C8"/><stop offset="1" stop-color="#45547D"/></linearGradient>
+<linearGradient id="wood" x1="-20" y1="29" x2="18" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF1E7"/><stop offset=".55" stop-color="#FFD6C7"/><stop offset="1" stop-color="#F1B3C9"/></linearGradient>
+<linearGradient id="lead" x1="-8" y1="49" x2="9" y2="65" gradientUnits="userSpaceOnUse"><stop stop-color="#7788BD"/><stop offset="1" stop-color="#3F4B73"/></linearGradient><linearGradient id="word" x1="120" y1="30" x2="389" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#526187"/><stop offset="1" stop-color="#3F4B73"/></linearGradient></defs><g transform="translate(69 78) scale(.91)"><g transform="rotate(40)">
+<path d="M-21 -31V-46Q-21 -58 -9 -58H9Q21 -58 21 -46V-31Z" fill="url(#cap)"/>
+<path d="M-21 -27H21V30H-21Z" fill="url(#barrel)"/>
+<path d="M-21 -27H21" stroke="#F7F8FF" stroke-width="2.5"/>
+<path d="M-21 30Q0 24 21 30L0 64Z" fill="url(#wood)"/>
+<path d="M-8 51Q0 48 8 51L1.1 63.3Q0 65 -1.1 63.3Z" fill="url(#lead)"/>
+<path d="M-17 -23V26" stroke="#FFFFFF" stroke-opacity=".32" stroke-width="2" stroke-linecap="round"/>
+</g><g stroke="#8199EC" stroke-width="5" stroke-linecap="round"><path d="M40 -61l3 -9"/><path d="M53 -53l9 -4"/></g></g>
+<g stroke="url(#word)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M128 46H181M154.5 46V111"/><circle cx="218" cy="87" r="24"/><circle cx="283" cy="87" r="24"/><path d="M307 111V40"/></g>
+<circle cx="365" cy="87" r="31.5" fill="url(#word)"/><path d="m350 87 10 10 19-21" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
