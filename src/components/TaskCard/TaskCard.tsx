@@ -12,15 +12,17 @@ interface TaskCardProps {
   onToggle: (id: string) => void
   onMenu: (id: string) => void
   list?: TaskListDefinition
+  showDate?: boolean
 }
 
-function TaskCard({ task, onToggle, onMenu, list }: TaskCardProps) {
+function TaskCard({ task, onToggle, onMenu, list, showDate = true }: TaskCardProps) {
   const [isExpanded, setIsExpanded] = useState(false)
 
   const checkboxId = useId()
   const detailsId = useId()
 
   const formattedDate = task.dueDate ? formatTaskDate(task.dueDate) : null
+  const shouldShowDate = showDate && Boolean(formattedDate)
 
   const isOverdue = !task.completed && task.dueDate !== null && task.dueDate < getLocalDate()
   const ListIconComponent = list ? LIST_ICONS[list.icon] : null
@@ -58,7 +60,7 @@ function TaskCard({ task, onToggle, onMenu, list }: TaskCardProps) {
           aria-hidden="true"
         />
       </button>
-      {(list || formattedDate) && (
+      {(list || shouldShowDate) && (
         <div className={styles.metadata}>
           {list && ListIconComponent && (
             <span

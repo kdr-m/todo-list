@@ -45,10 +45,8 @@ function DailyProgress({ stats }: DailyProgressProps) {
           <svg className={styles.ring} viewBox="0 0 120 120" aria-hidden="true">
             <defs>
               <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="var(--color-blue)" />
-
-                <stop offset="55%" stopColor="var(--color-purple)" />
-
+                <stop offset="0%" stopColor="#729BF5" />
+                <stop offset="55%" stopColor="#A78BF5" />
                 <stop offset="100%" stopColor="#D98DB6" />
               </linearGradient>
             </defs>

@@ -17,6 +17,7 @@ import ListNavigation from './components/ListNavigation/ListNavigation'
 import ListForm from './components/ListForm/ListForm'
 import Calendar from './components/Calendar/Calendar'
 import DailyProgress from './components/DailyProgress/DailyProgress'
+import DailySchedule from './components/DailySchedule/DailySchedule'
 
 import { getDailyProgress } from './utils/progress'
 import { useTasks } from './hooks/useTasks'
@@ -452,6 +453,15 @@ function App() {
               title="В списке пока нет задач"
               description="Добавь первую задачу в этот список"
               onCreate={openForm}
+            />
+          )}
+          {(view === 'all' || view === 'today') && !isSearching && (
+            <DailySchedule
+              tasks={tasks}
+              lists={lists}
+              date={today}
+              onToggle={toggleTask}
+              onMenu={setActionTaskId}
             />
           )}
         </section>
