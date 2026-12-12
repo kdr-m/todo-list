@@ -89,12 +89,19 @@ Open `http://localhost:5173` in your browser.
 - Backward compatibility with previously stored task data.
 - Optimized font assets using WOFF2 and Unicode subsets.
 - Automatic daily progress updates when the date changes.
+- Automated deployment to GitHub Pages using GitHub Actions.
 
 ## Data Storage
 
 Tasks and custom lists are stored locally in the browser.
 
 The application does not require a backend, an account, or an external database. Data is specific to the current browser and is not synchronized across devices.
+
+## Live Demo
+
+[Open Todo](https://kdr-m.github.io/todo-list/)
+
+Try the application directly in your browser. No installation or registration required.
 
 ## Author
 
