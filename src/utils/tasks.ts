@@ -67,3 +67,18 @@ export function groupTasksByDate(tasks: Task[], today: string): TaskGroup[] {
 export function sortCompletedTasks(tasks: Task[]): Task[] {
   return [...tasks].sort((a, b) => (b.completedAt ?? '').localeCompare(a.completedAt ?? ''))
 }
+
+export function filterTasksByQuery(tasks: Task[], query: string): Task[] {
+  const normalizedQuery = query.trim().toLowerCase()
+
+  if (!normalizedQuery) {
+    return tasks
+  }
+
+  return tasks.filter((task) => {
+    const title = task.title.toLowerCase()
+    const description = task.description.toLowerCase()
+
+    return title.includes(normalizedQuery) || description.includes(normalizedQuery)
+  })
+}

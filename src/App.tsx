@@ -9,19 +9,25 @@ import EmptyState from './components/EmptyState/EmptyState'
 import Button from './components/Button/Button'
 import TaskForm from './components/TaskForm/TaskForm'
 import TaskList from './components/TaskList/TaskList'
+import TaskActions from './components/TaskActions/TaskActions'
+import TaskGroup from './components/TaskGroup/TaskGroup'
+import Toast from './components/Toast/Toast'
+import SearchBar from './components/SearchBar/SearchBar'
 
 import { useTasks } from './hooks/useTasks'
 import { getLocalDate } from './utils/date'
 
-import type { View } from './types/view'
+import {
+  groupTasksByDate,
+  sortTasksByDate,
+  sortCompletedTasks,
+  filterTasksByQuery,
+} from './utils/tasks'
+
+import type { View, TaskCounts } from './types/view'
 import type { Task, TaskDraft } from './types/task'
 
 import styles from './App.module.css'
-import TaskActions from './components/TaskActions/TaskActions'
-import Toast from './components/Toast/Toast'
-
-import TaskGroup from './components/TaskGroup/TaskGroup'
-import { groupTasksByDate, sortTasksByDate, sortCompletedTasks } from './utils/tasks'
 
 const viewTitles: Record<View, string> = {
   all: 'Все задачи',
@@ -33,16 +39,21 @@ const viewTitles: Record<View, string> = {
 const filters = [
   { id: 'all', label: 'Все' },
   { id: 'today', label: 'Сегодня' },
-  { id: 'completed', label: 'Выполненные' },
+  { id: 'completed', label: 'Готово' },
 ] as const
 
 function App() {
   const [view, setView] = useState<View>('all')
+  const [searchQuery, setSearchQuery] = useState('')
+
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
   const [actionTaskId, setActionTaskId] = useState<string | null>(null)
+
   const { tasks, addTask, toggleTask, updateTask, deleteTask, notice, dismissNotice } = useTasks()
+
   const actionTask = tasks.find((task) => task.id === actionTaskId)
+
   const today = getLocalDate()
 
   const currentDate = new Intl.DateTimeFormat('ru-RU', {
@@ -51,18 +62,48 @@ function App() {
     year: 'numeric',
   }).format(new Date())
 
+  // Task filtering
+
   const activeTasks = tasks.filter((task) => !task.completed)
+
   const todayTasks = sortTasksByDate(activeTasks.filter((task) => task.dueDate === today))
+
   const completedTasks = sortCompletedTasks(tasks.filter((task) => task.completed))
 
-  const taskGroups = groupTasksByDate(activeTasks, today)
+  // Navigation counters
 
-  const visibleTasks = {
+  const counts: TaskCounts = {
+    all: activeTasks.length,
+    today: todayTasks.length,
+    completed: completedTasks.length,
+  }
+
+  // Search
+
+  const sectionTasks = {
     all: activeTasks,
     today: todayTasks,
     completed: completedTasks,
     calendar: [],
   }[view]
+
+  const visibleTasks = filterTasksByQuery(sectionTasks, searchQuery)
+
+  const isSearching = searchQuery.trim().length > 0
+
+  const taskGroups = view === 'all' ? groupTasksByDate(visibleTasks, today) : []
+
+  // Navigation
+
+  function handleViewChange(nextView: View) {
+    if (nextView !== view) {
+      setSearchQuery('')
+    }
+
+    setView(nextView)
+  }
+
+  // Task form
 
   function openForm() {
     setEditingTask(null)
@@ -83,6 +124,7 @@ function App() {
 
     addTask(draft)
     closeForm()
+    setSearchQuery('')
 
     if (
       view === 'completed' ||
@@ -106,13 +148,19 @@ function App() {
 
   return (
     <div className={styles.app}>
-      <Navigation view={view} onViewChange={setView} onCreate={openForm} />
+      <Navigation view={view} counts={counts} onViewChange={handleViewChange} onCreate={openForm} />
 
       <main className={styles.main}>
         <header className={styles.header}>
           <img className={styles.logo} src={logo} alt="Todo" />
 
           <p className={styles.date}>Сегодня, {currentDate}</p>
+
+          {view !== 'calendar' && (
+            <div className={styles.searchArea}>
+              <SearchBar value={searchQuery} onChange={setSearchQuery} />
+            </div>
+          )}
         </header>
 
         {view !== 'calendar' && (
@@ -123,9 +171,11 @@ function App() {
                 type="button"
                 className={`${styles.filter} ${view === id ? styles.activeFilter : ''}`}
                 aria-pressed={view === id}
-                onClick={() => setView(id)}
+                onClick={() => handleViewChange(id)}
               >
-                {label}
+                <span>{label}</span>
+
+                <span className={styles.filterCount}>{counts[id]}</span>
               </button>
             ))}
           </nav>
@@ -135,7 +185,7 @@ function App() {
           <div className={styles.workspaceHeader}>
             <h1 className={styles.title}>{viewTitles[view]}</h1>
 
-            {visibleTasks.length > 0 && view !== 'completed' && view !== 'calendar' && (
+            {sectionTasks.length > 0 && view !== 'completed' && view !== 'calendar' && (
               <div className="desktop-only">
                 <Button onClick={openForm}>
                   <Plus size={18} aria-hidden="true" />
@@ -144,6 +194,12 @@ function App() {
               </div>
             )}
           </div>
+
+          {isSearching && view !== 'calendar' && (
+            <p className={styles.searchResult} role="status">
+              Найдено: {visibleTasks.length}
+            </p>
+          )}
 
           {view === 'all' && taskGroups.length > 0 && (
             <div className={styles.taskGroups}>
@@ -164,7 +220,20 @@ function App() {
             <TaskList tasks={visibleTasks} onToggle={toggleTask} onMenu={setActionTaskId} />
           )}
 
-          {view === 'all' && visibleTasks.length === 0 && (
+          {isSearching && visibleTasks.length === 0 && view !== 'calendar' && (
+            <div className={styles.searchEmpty}>
+              <EmptyState
+                title="Ничего не найдено"
+                description="Попробуй изменить поисковый запрос"
+              />
+
+              <Button variant="secondary" onClick={() => setSearchQuery('')}>
+                Очистить поиск
+              </Button>
+            </div>
+          )}
+
+          {!isSearching && view === 'all' && visibleTasks.length === 0 && (
             <EmptyState
               title={tasks.length ? 'Нет активных задач' : 'Пока нет задач'}
               description="Добавь задачу, чтобы начать планировать день"
@@ -172,7 +241,7 @@ function App() {
             />
           )}
 
-          {view === 'today' && visibleTasks.length === 0 && (
+          {!isSearching && view === 'today' && visibleTasks.length === 0 && (
             <EmptyState
               title="На сегодня задач нет"
               description="Самое время запланировать что-нибудь полезное"
@@ -180,7 +249,7 @@ function App() {
             />
           )}
 
-          {view === 'completed' && visibleTasks.length === 0 && (
+          {!isSearching && view === 'completed' && visibleTasks.length === 0 && (
             <EmptyState
               title="Пока нет выполненных задач"
               description="Здесь будут отображаться твои завершённые задачи"
@@ -208,6 +277,7 @@ function App() {
           onClose={() => setActionTaskId(null)}
         />
       )}
+
       {notice && <Toast notice={notice} onClose={dismissNotice} />}
     </div>
   )

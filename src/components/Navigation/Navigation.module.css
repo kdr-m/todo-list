@@ -170,4 +170,70 @@
   .bottomNav {
     display: none;
   }
+
+  .navLabel {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .navItem svg {
+    flex-shrink: 0;
+  }
+
+  .count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    min-width: 24px;
+    min-height: 24px;
+    padding-inline: var(--space-2);
+
+    border-radius: var(--radius-full);
+
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .navItem.active .count {
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--color-primary);
+  }
+}
+
+.navLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.navItem svg {
+  flex-shrink: 0;
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  min-width: 24px;
+  min-height: 24px;
+  padding-inline: var(--space-2);
+
+  border-radius: var(--radius-full);
+
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.navItem.active .count {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--color-primary);
 }

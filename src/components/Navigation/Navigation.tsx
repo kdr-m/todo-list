@@ -1,12 +1,13 @@
 import { CalendarDays, CircleCheck, House, ListTodo, Plus } from 'lucide-react'
 
 import logo from '../../assets/images/logo.svg'
-import type { View } from '../../types/view'
+import type { View, TaskCounts } from '../../types/view'
 
 import styles from './Navigation.module.css'
 
 interface NavigationProps {
   view: View
+  counts: TaskCounts
   onViewChange: (view: View) => void
   onCreate: () => void
 }
@@ -34,7 +35,7 @@ const navigationItems = [
   },
 ] as const
 
-function Navigation({ view, onViewChange, onCreate }: NavigationProps) {
+function Navigation({ view, counts, onViewChange, onCreate }: NavigationProps) {
   return (
     <>
       <aside className={styles.sidebar}>
@@ -50,7 +51,10 @@ function Navigation({ view, onViewChange, onCreate }: NavigationProps) {
               onClick={() => onViewChange(id)}
             >
               <Icon size={20} aria-hidden="true" />
-              <span>{label}</span>
+
+              <span className={styles.navLabel}>{label}</span>
+
+              {id !== 'calendar' && <span className={styles.count}>{counts[id]}</span>}
             </button>
           ))}
         </nav>

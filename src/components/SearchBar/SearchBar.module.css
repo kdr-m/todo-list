@@ -1,0 +1,86 @@
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+
+  width: 100%;
+  min-height: 48px;
+  padding-inline: var(--space-4);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+
+  background: var(--color-card);
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.search:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(105, 101, 217, 0.1);
+}
+
+.icon {
+  flex-shrink: 0;
+  color: var(--color-blue-muted);
+}
+
+.input {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  font-size: var(--font-size-md);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+/* Hide native search clear button */
+
+.input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Custom clear button */
+
+.clearButton {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 36px;
+  padding: 0;
+
+  border: none;
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+  color: var(--color-text-secondary);
+
+  transition: background var(--transition-fast);
+}
+
+@media (hover: hover) {
+  .clearButton:hover {
+    background: var(--color-surface);
+  }
+}
