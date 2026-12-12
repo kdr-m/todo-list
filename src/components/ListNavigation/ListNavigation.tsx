@@ -1,10 +1,9 @@
-import { BriefcaseBusiness, Heart, ShoppingBag, GraduationCap, Folder } from 'lucide-react'
-
-import type { LucideIcon } from 'lucide-react'
+import { EllipsisVertical } from 'lucide-react'
 
 import { LIST_COLORS } from '../../constants/lists'
+import { LIST_ICONS } from '../../constants/listIcons'
 
-import type { ListIcon, ListCounts, TaskListDefinition } from '../../types/list'
+import type { ListCounts, TaskListDefinition } from '../../types/list'
 
 import styles from './ListNavigation.module.css'
 
@@ -13,45 +12,56 @@ interface ListNavigationProps {
   counts: ListCounts
   selectedListId: string | null
   onSelect: (id: string) => void
+  onManage: (id: string) => void
 }
 
-const listIcons: Record<ListIcon, LucideIcon> = {
-  briefcase: BriefcaseBusiness,
-  heart: Heart,
-  shopping: ShoppingBag,
-  education: GraduationCap,
-  folder: Folder,
-}
-
-function ListNavigation({ lists, counts, selectedListId, onSelect }: ListNavigationProps) {
+function ListNavigation({
+  lists,
+  counts,
+  selectedListId,
+  onSelect,
+  onManage,
+}: ListNavigationProps) {
   return (
     <div className={styles.lists} role="group" aria-label="Мои списки">
       {lists.map((list) => {
-        const Icon = listIcons[list.icon]
+        const Icon = LIST_ICONS[list.icon]
         const isActive = selectedListId === list.id
 
         return (
-          <button
-            key={list.id}
-            type="button"
-            className={`${styles.item} ${isActive ? styles.active : ''}`}
-            aria-current={isActive ? 'page' : undefined}
-            onClick={() => onSelect(list.id)}
-          >
-            <Icon
-              size={20}
-              style={{
-                color: LIST_COLORS[list.color],
-              }}
-              aria-hidden="true"
-            />
+          <div key={list.id} className={styles.listRow}>
+            <button
+              type="button"
+              className={`${styles.item} ${isActive ? styles.active : ''}`}
+              aria-current={isActive ? 'page' : undefined}
+              onClick={() => onSelect(list.id)}
+            >
+              <Icon
+                size={20}
+                style={{
+                  color: LIST_COLORS[list.color],
+                }}
+                aria-hidden="true"
+              />
 
-            <span className={styles.name}>{list.name}</span>
+              <span className={styles.name}>{list.name}</span>
 
-            <span className={styles.count}>{counts[list.id] ?? 0}</span>
-          </button>
+              <span className={styles.count}>{counts[list.id] ?? 0}</span>
+            </button>
+
+            <button
+              type="button"
+              className={styles.manageButton}
+              aria-label={`Управление списком ${list.name}`}
+              onClick={() => onManage(list.id)}
+            >
+              <EllipsisVertical size={18} aria-hidden="true" />
+            </button>
+          </div>
         )
       })}
+
+      {lists.length === 0 && <p className={styles.empty}>Пока нет списков</p>}
     </div>
   )
 }

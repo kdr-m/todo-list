@@ -10,3 +10,5 @@ export interface TaskListDefinition {
 }
 
 export type ListCounts = Record<string, number>
+
+export type ListDraft = Pick<TaskListDefinition, 'name' | 'color' | 'icon'>

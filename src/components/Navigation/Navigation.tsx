@@ -16,6 +16,10 @@ interface NavigationProps {
   onViewChange: (view: View) => void
   onCreate: () => void
   onListSelect: (id: string) => void
+
+  onCreateList: () => void
+  onManageList: (id: string) => void
+  canManageLists: boolean
 }
 
 const navigationItems = [
@@ -50,6 +54,9 @@ function Navigation({
   onViewChange,
   onCreate,
   onListSelect,
+  onCreateList,
+  onManageList,
+  canManageLists,
 }: NavigationProps) {
   return (
     <>
@@ -83,7 +90,8 @@ function Navigation({
             className={styles.addListButton}
             type="button"
             aria-label="Добавить список"
-            disabled
+            disabled={!canManageLists}
+            onClick={onCreateList}
           >
             <Plus size={18} />
           </button>
@@ -93,6 +101,7 @@ function Navigation({
           counts={listCounts}
           selectedListId={selectedListId}
           onSelect={onListSelect}
+          onManage={onManageList}
         />
       </aside>
 

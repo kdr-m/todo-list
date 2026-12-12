@@ -3,14 +3,18 @@ import { CalendarDays, Check, ChevronDown, EllipsisVertical } from 'lucide-react
 import type { Task } from '../../types/task'
 import styles from './TaskCard.module.css'
 import { formatTaskDate, getLocalDate } from '../../utils/date'
+import { LIST_COLORS } from '../../constants/lists'
+import { LIST_ICONS } from '../../constants/listIcons'
+import type { TaskListDefinition } from '../../types/list'
 
 interface TaskCardProps {
   task: Task
   onToggle: (id: string) => void
   onMenu?: (id: string) => void
+  list?: TaskListDefinition
 }
 
-function TaskCard({ task, onToggle, onMenu }: TaskCardProps) {
+function TaskCard({ task, onToggle, onMenu, list }: TaskCardProps) {
   const [isExpanded, setIsExpanded] = useState(false)
 
   const checkboxId = useId()
@@ -19,6 +23,7 @@ function TaskCard({ task, onToggle, onMenu }: TaskCardProps) {
   const formattedDate = task.dueDate ? formatTaskDate(task.dueDate) : null
 
   const isOverdue = !task.completed && task.dueDate !== null && task.dueDate < getLocalDate()
+  const ListIconComponent = list ? LIST_ICONS[list.icon] : null
 
   return (
     <article className={`${styles.card} ${task.completed ? styles.completed : ''}`}>
@@ -53,7 +58,25 @@ function TaskCard({ task, onToggle, onMenu }: TaskCardProps) {
           aria-hidden="true"
         />
       </button>
+      {list && ListIconComponent && (
+        <span
+          className={styles.listBadge}
+          style={{
+            backgroundColor: `${LIST_COLORS[list.color]}26`,
+          }}
+          title={list.name}
+        >
+          <ListIconComponent
+            size={14}
+            style={{
+              color: LIST_COLORS[list.color],
+            }}
+            aria-hidden="true"
+          />
 
+          <span>{list.name}</span>
+        </span>
+      )}
       {formattedDate && (
         <div className={`${styles.date} ${isOverdue ? styles.overdueDate : ''}`}>
           <CalendarDays size={15} aria-hidden="true" />

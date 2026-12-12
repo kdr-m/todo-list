@@ -132,12 +132,50 @@ export function useTasks() {
     commitTasks(nextTasks)
   }
 
+  function detachTasksFromList(listId: string): string | null {
+    if (data.error) {
+      return data.error
+    }
+
+    const hasRelatedTasks = tasks.some((task) => task.listId === listId)
+
+    if (!hasRelatedTasks) {
+      return null
+    }
+
+    const updatedAt = new Date().toISOString()
+
+    const nextTasks = tasks.map((task) =>
+      task.listId === listId
+        ? {
+            ...task,
+            listId: null,
+            updatedAt,
+          }
+        : task,
+    )
+
+    try {
+      saveTasks(nextTasks)
+
+      setData({
+        tasks: nextTasks,
+        error: null,
+      })
+
+      return null
+    } catch {
+      return 'Не удалось сохранить задачи удаляемого списка'
+    }
+  }
+
   return {
     tasks,
     addTask,
     toggleTask,
     updateTask,
     deleteTask,
+    detachTasksFromList,
     notice,
     dismissNotice,
   }

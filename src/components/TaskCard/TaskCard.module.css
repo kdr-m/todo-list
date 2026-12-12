@@ -207,6 +207,11 @@
     flex-basis: 100%;
     padding-left: 52px;
   }
+  .listBadge {
+    order: 1;
+    max-width: calc(100% - 52px);
+    margin-left: 52px;
+  }
 }
 
 /* Desktop */
@@ -220,4 +225,34 @@
     color: var(--color-danger);
     font-weight: var(--font-weight-medium);
   }
+}
+
+.listBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+
+  max-width: 140px;
+  min-height: 26px;
+  padding: 4px 8px;
+
+  border-radius: var(--radius-sm);
+
+  color: var(--color-primary);
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.listBadge svg {
+  flex-shrink: 0;
+}
+
+.listBadge span {
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }

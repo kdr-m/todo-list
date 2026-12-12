@@ -13,6 +13,7 @@ interface TaskFormProps {
   onClose: () => void
   lists: TaskListDefinition[]
   initialListId?: string | null
+  listsUnavailable?: boolean
 }
 
 function TaskForm({
@@ -22,6 +23,7 @@ function TaskForm({
   onClose,
   lists,
   initialListId = null,
+  listsUnavailable = false,
 }: TaskFormProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [title, setTitle] = useState(task?.title ?? '')
@@ -145,6 +147,7 @@ function TaskForm({
             className={styles.listSelect}
             value={listId}
             onChange={(event) => setListId(event.target.value)}
+            disabled={listsUnavailable}
           >
             <option value="">Без списка</option>
 
@@ -153,6 +156,9 @@ function TaskForm({
                 {list.name}
               </option>
             ))}
+            {listId && !lists.some((list) => list.id === listId) && (
+              <option value={listId}>Недоступный список</option>
+            )}
           </select>
         </label>
 

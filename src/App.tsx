@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { Plus } from 'lucide-react'
 
@@ -29,10 +29,13 @@ import type { Task, TaskDraft } from './types/task'
 
 import styles from './App.module.css'
 
-import { DEFAULT_LISTS } from './constants/lists'
 import ListNavigation from './components/ListNavigation/ListNavigation'
 import { isListView } from './types/view'
 import type { ListCounts } from './types/list'
+
+import ListForm from './components/ListForm/ListForm'
+import { useLists } from './hooks/useLists'
+import type { ListDraft } from './types/list'
 
 const viewTitles: Record<View, string> = {
   all: 'Все задачи',
@@ -55,7 +58,16 @@ function App() {
   const [editingTask, setEditingTask] = useState<Task | null>(null)
   const [actionTaskId, setActionTaskId] = useState<string | null>(null)
 
-  const { tasks, addTask, toggleTask, updateTask, deleteTask, notice, dismissNotice } = useTasks()
+  const {
+    tasks,
+    addTask,
+    toggleTask,
+    updateTask,
+    deleteTask,
+    notice,
+    dismissNotice,
+    detachTasksFromList,
+  } = useTasks()
 
   const actionTask = tasks.find((task) => task.id === actionTaskId)
 
@@ -73,7 +85,11 @@ function App() {
   const todayTasks = sortTasksByDate(activeTasks.filter((task) => task.dueDate === today))
   const completedTasks = sortCompletedTasks(tasks.filter((task) => task.completed))
 
-  const lists = DEFAULT_LISTS
+  const { lists, loadError: listsLoadError, addList, updateList, deleteList } = useLists()
+
+  const canManageLists = !listsLoadError
+
+  const editingList = lists.find((list) => list.id === editingListId)
   const selectedListId = isListView(view) ? view.slice('list:'.length) : null
   const selectedList = lists.find((list) => list.id === selectedListId)
   const currentTitle = isListView(view) ? (selectedList?.name ?? 'Список') : viewTitles[view]
@@ -102,11 +118,12 @@ function App() {
       }[view]
 
   const visibleTasks = filterTasksByQuery(sectionTasks, searchQuery)
-
   const isSearching = searchQuery.trim().length > 0
-
   const taskGroups = view === 'all' || isListView(view) ? groupTasksByDate(visibleTasks, today) : []
 
+  const [isListFormOpen, setIsListFormOpen] = useState(false)
+  const [editingListId, setEditingListId] = useState<string | null>(null)
+  const mobileListsRef = useRef<HTMLDetailsElement>(null)
   // Navigation
 
   function handleViewChange(nextView: ActiveView) {
@@ -119,6 +136,72 @@ function App() {
 
   function handleListSelect(listId: string) {
     handleViewChange(`list:${listId}`)
+  }
+
+  function openListForm() {
+    if (!canManageLists) return
+
+    setEditingListId(null)
+    setIsListFormOpen(true)
+  }
+
+  function openListEditor(id: string) {
+    if (!canManageLists) return
+
+    setEditingListId(id)
+    setIsListFormOpen(true)
+  }
+
+  function closeListForm() {
+    setIsListFormOpen(false)
+    setEditingListId(null)
+  }
+
+  function handleSaveList(draft: ListDraft): string | null {
+    const error = editingListId ? updateList(editingListId, draft) : addList(draft)
+
+    if (!error) {
+      closeListForm()
+    }
+
+    return error
+  }
+
+  function handleDeleteList(): string | null {
+    if (!editingListId || !canManageLists) {
+      return 'Не удалось удалить список'
+    }
+
+    const detachError = detachTasksFromList(editingListId)
+
+    if (detachError) {
+      return detachError
+    }
+
+    const deleteError = deleteList(editingListId)
+
+    if (deleteError) {
+      return `${deleteError}. Задачи сохранены без списка. Попробуйте удалить список повторно.`
+    }
+
+    if (selectedListId === editingListId) {
+      handleViewChange('all')
+    }
+
+    closeListForm()
+
+    return null
+  }
+
+  function handleMobileListSelect(id: string) {
+    handleListSelect(id)
+
+    const details = mobileListsRef.current
+
+    if (details) {
+      details.open = false
+      details.querySelector('summary')?.focus()
+    }
   }
 
   // Task form
@@ -183,6 +266,9 @@ function App() {
         onViewChange={handleViewChange}
         onCreate={openForm}
         onListSelect={handleListSelect}
+        onCreateList={openListForm}
+        onManageList={openListEditor}
+        canManageLists={canManageLists}
       />
 
       <main className={styles.main}>
@@ -197,6 +283,12 @@ function App() {
             </div>
           )}
         </header>
+
+        {listsLoadError && (
+          <p className={styles.listsError} role="alert">
+            {listsLoadError}. Изменение списков временно недоступно.
+          </p>
+        )}
 
         {view !== 'calendar' && (
           <nav className={styles.filters} aria-label="Фильтры задач">
@@ -216,7 +308,7 @@ function App() {
           </nav>
         )}
         {view !== 'calendar' && (
-          <details className={styles.mobileLists}>
+          <details ref={mobileListsRef} className={styles.mobileLists}>
             <summary className={styles.mobileListsSummary}>
               {selectedList ? `Список: ${selectedList.name}` : 'Мои списки'}
             </summary>
@@ -225,8 +317,19 @@ function App() {
               lists={lists}
               counts={listCounts}
               selectedListId={selectedListId}
-              onSelect={handleListSelect}
+              onSelect={handleMobileListSelect}
+              onManage={openListEditor}
             />
+
+            <button
+              type="button"
+              className={styles.mobileCreateList}
+              disabled={!canManageLists}
+              onClick={openListForm}
+            >
+              <Plus size={18} aria-hidden="true" />
+              Создать список
+            </button>
           </details>
         )}
         <section className={styles.workspace}>
@@ -256,6 +359,7 @@ function App() {
                   key={group.id}
                   title={group.title}
                   tasks={group.tasks}
+                  lists={lists}
                   isOverdue={group.id === 'overdue'}
                   onToggle={toggleTask}
                   onMenu={setActionTaskId}
@@ -265,7 +369,12 @@ function App() {
           )}
 
           {(view === 'today' || view === 'completed') && visibleTasks.length > 0 && (
-            <TaskList tasks={visibleTasks} onToggle={toggleTask} onMenu={setActionTaskId} />
+            <TaskList
+              tasks={visibleTasks}
+              lists={lists}
+              onToggle={toggleTask}
+              onMenu={setActionTaskId}
+            />
           )}
 
           {isSearching && visibleTasks.length === 0 && view !== 'calendar' && (
@@ -322,6 +431,7 @@ function App() {
           initialListId={selectedListId}
           onSave={handleSaveTask}
           onClose={closeForm}
+          listsUnavailable={Boolean(listsLoadError)}
         />
       )}
 
@@ -336,6 +446,19 @@ function App() {
       )}
 
       {notice && <Toast notice={notice} onClose={dismissNotice} />}
+
+      {isListFormOpen && (
+        <ListForm
+          key={editingListId ?? 'new'}
+          list={editingList}
+          taskCount={
+            editingListId ? tasks.filter((task) => task.listId === editingListId).length : 0
+          }
+          onSave={handleSaveList}
+          onDelete={handleDeleteList}
+          onClose={closeListForm}
+        />
+      )}
     </div>
   )
 }

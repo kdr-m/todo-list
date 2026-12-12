@@ -73,3 +73,49 @@
 .item.active .count {
   background: rgba(255, 255, 255, 0.65);
 }
+
+.listRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.listRow .item {
+  flex: 1;
+
+  width: auto;
+  min-width: 0;
+}
+
+.manageButton {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 44px;
+  padding: 0;
+
+  border: none;
+  border-radius: var(--radius-md);
+
+  background: transparent;
+  color: var(--color-text-secondary);
+
+  cursor: pointer;
+
+  transition: background var(--transition-fast);
+}
+
+.empty {
+  padding: var(--space-3);
+
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+@media (hover: hover) {
+  .manageButton:hover {
+    background: var(--color-surface);
+  }
+}

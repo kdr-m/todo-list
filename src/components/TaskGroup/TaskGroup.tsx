@@ -1,8 +1,7 @@
 import TaskList from '../TaskList/TaskList'
-
 import type { Task } from '../../types/task'
-
 import styles from './TaskGroup.module.css'
+import type { TaskListDefinition } from '../../types/list'
 
 interface TaskGroupProps {
   title: string
@@ -10,9 +9,10 @@ interface TaskGroupProps {
   isOverdue?: boolean
   onToggle: (id: string) => void
   onMenu: (id: string) => void
+  lists: TaskListDefinition[]
 }
 
-function TaskGroup({ title, tasks, isOverdue = false, onToggle, onMenu }: TaskGroupProps) {
+function TaskGroup({ title, tasks, isOverdue = false, onToggle, onMenu, lists }: TaskGroupProps) {
   return (
     <section className={styles.group}>
       <div className={styles.header}>
@@ -21,7 +21,7 @@ function TaskGroup({ title, tasks, isOverdue = false, onToggle, onMenu }: TaskGr
         <span className={styles.count}>{tasks.length}</span>
       </div>
 
-      <TaskList tasks={tasks} onToggle={onToggle} onMenu={onMenu} />
+      <TaskList tasks={tasks} lists={lists} onToggle={onToggle} onMenu={onMenu} />
     </section>
   )
 }
