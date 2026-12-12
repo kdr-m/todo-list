@@ -34,6 +34,7 @@ function ListNavigation({
               type="button"
               className={`${styles.item} ${isActive ? styles.active : ''}`}
               aria-current={isActive ? 'page' : undefined}
+              title={list.name}
               onClick={() => onSelect(list.id)}
             >
               <Icon

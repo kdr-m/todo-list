@@ -145,14 +145,10 @@
   transition: background var(--transition-fast);
 }
 
-.menuButton:disabled {
-  opacity: 0.5;
-}
-
 /* Expanded details */
 
 .details {
-  flex-basis: 100%;
+  flex-basis: calc(100% - 52px);
   min-width: 0;
   order: 2;
 
@@ -199,31 +195,31 @@
   }
 }
 
-/* Mobile */
+/* Metadata */
+.metadata {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
 
-@media (max-width: 480px) {
-  .date {
+.overdueDate {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (max-width: 1024px) {
+  .metadata {
     order: 1;
-    flex-basis: 100%;
-    padding-left: 52px;
-  }
-  .listBadge {
-    order: 1;
-    max-width: calc(100% - 52px);
+    flex-basis: calc(100% - 52px);
     margin-left: 52px;
   }
 }
 
-/* Desktop */
-
 @media (min-width: 1025px) {
   .title {
     font-size: var(--font-size-md);
-  }
-
-  .overdueDate {
-    color: var(--color-danger);
-    font-weight: var(--font-weight-medium);
   }
 }
 

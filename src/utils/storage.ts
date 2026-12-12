@@ -60,6 +60,10 @@ export function loadTasks(): LoadTasksResult {
       throw new Error('Invalid tasks data')
     }
 
+    if (new Set(parsed.map((task) => task.id)).size !== parsed.length) {
+      throw new Error('Duplicate task identifiers')
+    }
+
     return {
       tasks: parsed,
       error: null,

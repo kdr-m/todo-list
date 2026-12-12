@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { Search, X } from 'lucide-react'
 
 import styles from './SearchBar.module.css'
@@ -8,11 +9,14 @@ interface SearchBarProps {
 }
 
 function SearchBar({ value, onChange }: SearchBarProps) {
+  const inputRef = useRef<HTMLInputElement>(null)
+
   return (
     <div className={styles.search} role="search" aria-label="Поиск задач">
       <Search className={styles.icon} size={20} aria-hidden="true" />
 
       <input
+        ref={inputRef}
         id="task-search"
         name="search"
         className={styles.input}
@@ -29,7 +33,10 @@ function SearchBar({ value, onChange }: SearchBarProps) {
           className={styles.clearButton}
           type="button"
           aria-label="Очистить поиск"
-          onClick={() => onChange('')}
+          onClick={() => {
+            onChange('')
+            inputRef.current?.focus()
+          }}
         >
           <X size={18} aria-hidden="true" />
         </button>

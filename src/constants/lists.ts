@@ -34,3 +34,11 @@ export const DEFAULT_LISTS: TaskListDefinition[] = [
     icon: 'education',
   },
 ]
+
+export const LIST_COLOR_LABELS: Record<ListColor, string> = {
+  blue: 'Голубой',
+  pink: 'Розовый',
+  green: 'Зелёный',
+  purple: 'Фиолетовый',
+  orange: 'Оранжевый',
+}

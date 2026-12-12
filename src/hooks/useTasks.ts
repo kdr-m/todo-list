@@ -31,26 +31,22 @@ export function useTasks() {
     }
   }, [saveNotice])
 
-  function commitTasks(nextTasks: Task[]) {
-    setData({
-      tasks: nextTasks,
-      error: data.error,
-    })
-
-    if (data.error) return
+  function commitTasks(nextTasks: Task[], notify = true): string | null {
+    if (data.error) return data.error
 
     try {
       saveTasks(nextTasks)
+      setData({ tasks: nextTasks, error: null })
 
-      setSaveNotice({
-        type: 'success',
-        message: 'Изменения сохранены',
-      })
+      if (notify) {
+        setSaveNotice({ type: 'success', message: 'Изменения сохранены' })
+      }
+
+      return null
     } catch {
-      setSaveNotice({
-        type: 'error',
-        message: 'Не удалось сохранить изменения',
-      })
+      const message = 'Не удалось сохранить изменения'
+      setSaveNotice({ type: 'error', message })
+      return message
     }
   }
 
@@ -80,7 +76,7 @@ export function useTasks() {
       completedAt: null,
     }
 
-    commitTasks([...tasks, newTask])
+    return commitTasks([...tasks, newTask])
   }
 
   function toggleTask(id: string) {
@@ -101,7 +97,7 @@ export function useTasks() {
       }
     })
 
-    commitTasks(nextTasks)
+    return commitTasks(nextTasks)
   }
 
   function updateTask(id: string, draft: TaskDraft) {
@@ -123,13 +119,13 @@ export function useTasks() {
       }
     })
 
-    commitTasks(nextTasks)
+    return commitTasks(nextTasks)
   }
 
   function deleteTask(id: string) {
     const nextTasks = tasks.filter((task) => task.id !== id)
 
-    commitTasks(nextTasks)
+    return commitTasks(nextTasks)
   }
 
   function detachTasksFromList(listId: string): string | null {
@@ -155,18 +151,7 @@ export function useTasks() {
         : task,
     )
 
-    try {
-      saveTasks(nextTasks)
-
-      setData({
-        tasks: nextTasks,
-        error: null,
-      })
-
-      return null
-    } catch {
-      return 'Не удалось сохранить задачи удаляемого списка'
-    }
+    return commitTasks(nextTasks, false)
   }
 
   return {

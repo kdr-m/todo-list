@@ -9,14 +9,12 @@ interface EmptyStateProps {
   title?: string
   description?: string
   onCreate?: () => void
-  createDisabled?: boolean
 }
 
 function EmptyState({
   title = 'Пока нет задач',
   description = 'Добавь первую задачу, чтобы начать планировать день',
   onCreate,
-  createDisabled = false,
 }: EmptyStateProps) {
   return (
     <div className={styles.container}>
@@ -27,7 +25,7 @@ function EmptyState({
       <p className={styles.description}>{description}</p>
 
       {onCreate && (
-        <Button className={styles.button} onClick={onCreate} disabled={createDisabled}>
+        <Button className={styles.button} onClick={onCreate}>
           <Plus size={20} aria-hidden="true" />
           Создать первую задачу
         </Button>

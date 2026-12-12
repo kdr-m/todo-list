@@ -152,3 +152,9 @@
     border-radius: var(--radius-xl);
   }
 }
+
+.error {
+  margin-top: var(--space-3);
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}

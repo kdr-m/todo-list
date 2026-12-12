@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { useModalDialog } from '../../hooks/useModalDialog'
 import type { FormEvent } from 'react'
 import { X, Check } from 'lucide-react'
 import Button from '../Button/Button'
@@ -9,7 +10,7 @@ import type { TaskListDefinition } from '../../types/list'
 interface TaskFormProps {
   initialDate?: string
   task?: Task
-  onSave: (draft: TaskDraft) => void
+  onSave: (draft: TaskDraft) => string | null
   onClose: () => void
   lists: TaskListDefinition[]
   initialListId?: string | null
@@ -25,7 +26,7 @@ function TaskForm({
   initialListId = null,
   listsUnavailable = false,
 }: TaskFormProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const dialogRef = useModalDialog()
   const [title, setTitle] = useState(task?.title ?? '')
   const [description, setDescription] = useState(task?.description ?? '')
   const [dueDate, setDueDate] = useState(task ? (task.dueDate ?? '') : initialDate)
@@ -33,20 +34,6 @@ function TaskForm({
   const [error, setError] = useState('')
   const isEditing = Boolean(task)
   const [listId, setListId] = useState(task ? (task.listId ?? '') : (initialListId ?? ''))
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-
-    if (!dialog) return
-
-    if (!dialog.open) {
-      dialog.showModal()
-    }
-
-    return () => {
-      dialog.close()
-    }
-  }, [])
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -56,13 +43,15 @@ function TaskForm({
       return
     }
 
-    onSave({
+    const saveError = onSave({
       title: title.trim(),
       description: description.trim(),
       dueDate: dueDate || null,
       dueTime: dueDate && dueTime ? dueTime : null,
       listId: listId || null,
     })
+
+    if (saveError) setError(saveError)
   }
 
   function handleDateChange(value: string) {
@@ -94,7 +83,7 @@ function TaskForm({
           aria-label="Закрыть форму"
           onClick={onClose}
         >
-          <X size={22} />
+          <X size={22} aria-hidden="true" />
         </button>
       </div>
 
@@ -107,12 +96,15 @@ function TaskForm({
 
           <input
             className={styles.input}
+            id="task-title"
+            name="title"
             type="text"
             value={title}
             placeholder="Что нужно сделать?"
             maxLength={150}
             required
-            aria-invalid={Boolean(error)}
+            aria-invalid={Boolean(error && !title.trim())}
+            aria-describedby={error ? 'task-form-error' : undefined}
             onChange={(event) => {
               setTitle(event.target.value)
               setError('')
@@ -121,7 +113,7 @@ function TaskForm({
         </label>
 
         {error && (
-          <p className={styles.error} role="alert">
+          <p id="task-form-error" className={styles.error} role="alert">
             {error}
           </p>
         )}
@@ -131,6 +123,8 @@ function TaskForm({
 
           <textarea
             className={styles.textarea}
+            id="task-description"
+            name="description"
             value={description}
             placeholder="Добавить подробности..."
             rows={4}
@@ -138,13 +132,13 @@ function TaskForm({
             onChange={(event) => setDescription(event.target.value)}
           />
         </label>
-        <label className={styles.listField} htmlFor="task-list">
+        <label className={styles.field} htmlFor="task-list">
           <span>Список</span>
 
           <select
             id="task-list"
             name="listId"
-            className={styles.listSelect}
+            className={styles.input}
             value={listId}
             onChange={(event) => setListId(event.target.value)}
             disabled={listsUnavailable}
@@ -168,6 +162,8 @@ function TaskForm({
 
             <input
               className={styles.input}
+              id="task-date"
+              name="dueDate"
               type="date"
               value={dueDate}
               onChange={(event) => handleDateChange(event.target.value)}
@@ -179,6 +175,8 @@ function TaskForm({
 
             <input
               className={styles.input}
+              id="task-time"
+              name="dueTime"
               type="time"
               value={dueTime}
               disabled={!dueDate}

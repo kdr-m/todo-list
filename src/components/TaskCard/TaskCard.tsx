@@ -10,7 +10,7 @@ import type { TaskListDefinition } from '../../types/list'
 interface TaskCardProps {
   task: Task
   onToggle: (id: string) => void
-  onMenu?: (id: string) => void
+  onMenu: (id: string) => void
   list?: TaskListDefinition
 }
 
@@ -58,33 +58,37 @@ function TaskCard({ task, onToggle, onMenu, list }: TaskCardProps) {
           aria-hidden="true"
         />
       </button>
-      {list && ListIconComponent && (
-        <span
-          className={styles.listBadge}
-          style={{
-            backgroundColor: `${LIST_COLORS[list.color]}26`,
-          }}
-          title={list.name}
-        >
-          <ListIconComponent
-            size={14}
-            style={{
-              color: LIST_COLORS[list.color],
-            }}
-            aria-hidden="true"
-          />
+      {(list || formattedDate) && (
+        <div className={styles.metadata}>
+          {list && ListIconComponent && (
+            <span
+              className={styles.listBadge}
+              style={{
+                backgroundColor: `${LIST_COLORS[list.color]}26`,
+              }}
+              title={list.name}
+            >
+              <ListIconComponent
+                size={14}
+                style={{
+                  color: LIST_COLORS[list.color],
+                }}
+                aria-hidden="true"
+              />
 
-          <span>{list.name}</span>
-        </span>
-      )}
-      {formattedDate && (
-        <div className={`${styles.date} ${isOverdue ? styles.overdueDate : ''}`}>
-          <CalendarDays size={15} aria-hidden="true" />
+              <span>{list.name}</span>
+            </span>
+          )}
+          {formattedDate && (
+            <div className={`${styles.date} ${isOverdue ? styles.overdueDate : ''}`}>
+              <CalendarDays size={15} aria-hidden="true" />
 
-          <time dateTime={task.dueDate ?? undefined}>
-            {formattedDate}
-            {task.dueTime && `, ${task.dueTime}`}
-          </time>
+              <time dateTime={task.dueDate ?? undefined}>
+                {formattedDate}
+                {task.dueTime && `, ${task.dueTime}`}
+              </time>
+            </div>
+          )}
         </div>
       )}
 
@@ -92,8 +96,7 @@ function TaskCard({ task, onToggle, onMenu, list }: TaskCardProps) {
         className={styles.menuButton}
         type="button"
         aria-label={`Действия с задачей: ${task.title}`}
-        onClick={() => onMenu?.(task.id)}
-        disabled={!onMenu}
+        onClick={() => onMenu(task.id)}
       >
         <EllipsisVertical size={20} aria-hidden="true" />
       </button>

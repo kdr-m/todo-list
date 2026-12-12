@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { useModalDialog } from '../../hooks/useModalDialog'
 import { Check, Trash2, X } from 'lucide-react'
+import type { FormEvent } from 'react'
+import Button from '../Button/Button'
 
 import { LIST_COLORS, LIST_COLOR_LABELS } from '../../constants/lists'
 
@@ -18,7 +21,7 @@ interface ListFormProps {
 }
 
 function ListForm({ list, taskCount, onSave, onDelete, onClose }: ListFormProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const dialogRef = useModalDialog()
 
   const [name, setName] = useState(list?.name ?? '')
 
@@ -32,19 +35,7 @@ function ListForm({ list, taskCount, onSave, onDelete, onClose }: ListFormProps)
 
   const PreviewIcon = LIST_ICONS[icon]
 
-  useEffect(() => {
-    const dialog = dialogRef.current
-
-    if (!dialog) return
-
-    dialog.showModal()
-
-    return () => {
-      dialog.close()
-    }
-  }, [])
-
-  function handleSave(event: React.FormEvent<HTMLFormElement>) {
+  function handleSave(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
 
     const saveError = onSave({
@@ -122,17 +113,17 @@ function ListForm({ list, taskCount, onSave, onDelete, onClose }: ListFormProps)
             </p>
           )}
 
-          <button type="button" className={styles.dangerButton} onClick={handleDelete}>
+          <Button variant="danger" className={styles.actionButton} onClick={handleDelete}>
             Удалить список
-          </button>
+          </Button>
 
-          <button
-            type="button"
-            className={styles.secondaryButton}
+          <Button
+            variant="secondary"
+            className={styles.actionButton}
             onClick={cancelDeleteConfirmation}
           >
             Отмена
-          </button>
+          </Button>
         </div>
       ) : (
         <form className={styles.form} onSubmit={handleSave}>
@@ -227,13 +218,13 @@ function ListForm({ list, taskCount, onSave, onDelete, onClose }: ListFormProps)
           )}
 
           <div className={styles.actions}>
-            <button type="submit" className={styles.primaryButton}>
+            <Button type="submit" className={styles.actionButton}>
               {list ? 'Сохранить изменения' : 'Создать список'}
-            </button>
+            </Button>
 
-            <button type="button" className={styles.secondaryButton} onClick={onClose}>
+            <Button variant="secondary" className={styles.actionButton} onClick={onClose}>
               Отмена
-            </button>
+            </Button>
           </div>
 
           {list && (

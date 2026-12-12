@@ -13,8 +13,11 @@ import TaskActions from './components/TaskActions/TaskActions'
 import TaskGroup from './components/TaskGroup/TaskGroup'
 import Toast from './components/Toast/Toast'
 import SearchBar from './components/SearchBar/SearchBar'
+import ListNavigation from './components/ListNavigation/ListNavigation'
+import ListForm from './components/ListForm/ListForm'
 
 import { useTasks } from './hooks/useTasks'
+import { useLists } from './hooks/useLists'
 import { getLocalDate } from './utils/date'
 
 import {
@@ -24,18 +27,13 @@ import {
   filterTasksByQuery,
 } from './utils/tasks'
 
+import { isListView } from './types/view'
 import type { View, ActiveView, TaskCounts } from './types/view'
 import type { Task, TaskDraft } from './types/task'
 
+import type { ListCounts, ListDraft } from './types/list'
+
 import styles from './App.module.css'
-
-import ListNavigation from './components/ListNavigation/ListNavigation'
-import { isListView } from './types/view'
-import type { ListCounts } from './types/list'
-
-import ListForm from './components/ListForm/ListForm'
-import { useLists } from './hooks/useLists'
-import type { ListDraft } from './types/list'
 
 const viewTitles: Record<View, string> = {
   all: 'Все задачи',
@@ -57,6 +55,10 @@ function App() {
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
   const [actionTaskId, setActionTaskId] = useState<string | null>(null)
+
+  const [isListFormOpen, setIsListFormOpen] = useState(false)
+  const [editingListId, setEditingListId] = useState<string | null>(null)
+  const mobileListsRef = useRef<HTMLDetailsElement>(null)
 
   const {
     tasks,
@@ -102,9 +104,13 @@ function App() {
     completed: completedTasks.length,
   }
 
-  const listCounts: ListCounts = Object.fromEntries(
-    lists.map((list) => [list.id, activeTasks.filter((task) => task.listId === list.id).length]),
-  )
+  const listCounts: ListCounts = Object.fromEntries(lists.map((list) => [list.id, 0]))
+
+  for (const task of activeTasks) {
+    if (task.listId !== null && Object.hasOwn(listCounts, task.listId)) {
+      listCounts[task.listId] += 1
+    }
+  }
 
   // Search
 
@@ -121,9 +127,6 @@ function App() {
   const isSearching = searchQuery.trim().length > 0
   const taskGroups = view === 'all' || isListView(view) ? groupTasksByDate(visibleTasks, today) : []
 
-  const [isListFormOpen, setIsListFormOpen] = useState(false)
-  const [editingListId, setEditingListId] = useState<string | null>(null)
-  const mobileListsRef = useRef<HTMLDetailsElement>(null)
   // Navigation
 
   function handleViewChange(nextView: ActiveView) {
@@ -216,14 +219,15 @@ function App() {
     setEditingTask(null)
   }
 
-  function handleSaveTask(draft: TaskDraft) {
+  function handleSaveTask(draft: TaskDraft): string | null {
     if (editingTask) {
-      updateTask(editingTask.id, draft)
-      closeForm()
-      return
+      const error = updateTask(editingTask.id, draft)
+      if (!error) closeForm()
+      return error
     }
 
-    addTask(draft)
+    const error = addTask(draft)
+    if (error) return error
     closeForm()
     setSearchQuery('')
 
@@ -232,7 +236,7 @@ function App() {
         handleViewChange(draft.listId ? `list:${draft.listId}` : 'all')
       }
 
-      return
+      return null
     }
 
     if (
@@ -242,6 +246,8 @@ function App() {
     ) {
       setView('all')
     }
+
+    return null
   }
 
   function handleEditTask(task: Task) {
@@ -250,9 +256,10 @@ function App() {
     setIsFormOpen(true)
   }
 
-  function handleDeleteTask(id: string) {
-    deleteTask(id)
-    setActionTaskId(null)
+  function handleDeleteTask(id: string): string | null {
+    const error = deleteTask(id)
+    if (!error) setActionTaskId(null)
+    return error
   }
 
   return (

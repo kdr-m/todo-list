@@ -204,38 +204,9 @@
   gap: var(--space-2);
 }
 
-.primaryButton,
-.secondaryButton,
-.dangerButton {
+.actionButton {
   width: 100%;
   min-height: 48px;
-  padding: var(--space-3);
-
-  border: none;
-  border-radius: var(--radius-md);
-
-  font: inherit;
-  font-weight: var(--font-weight-semibold);
-
-  cursor: pointer;
-}
-
-.primaryButton {
-  background: linear-gradient(110deg, #456fc4, #7760c9, #a352a5);
-
-  color: var(--color-white);
-}
-
-.secondaryButton {
-  border: 1px solid var(--color-border);
-
-  background: var(--color-surface);
-  color: var(--color-primary);
-}
-
-.dangerButton {
-  background: var(--color-danger);
-  color: var(--color-white);
 }
 
 .deleteLink {

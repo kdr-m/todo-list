@@ -18,11 +18,3 @@ export const LIST_ICON_LABELS: Record<ListIcon, string> = {
   education: 'Обучение',
   folder: 'Папка',
 }
-
-export const LIST_COLOR_LABELS: Record<ListColor, string> = {
-  blue: 'Голубой',
-  pink: 'Розовый',
-  green: 'Зелёный',
-  purple: 'Фиолетовый',
-  orange: 'Оранжевый',
-}

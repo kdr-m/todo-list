@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { useModalDialog } from '../../hooks/useModalDialog'
 
 import { Pencil, Trash2, X } from 'lucide-react'
 
@@ -11,28 +12,15 @@ import styles from './TaskActions.module.css'
 interface TaskActionsProps {
   task: Task
   onEdit: () => void
-  onDelete: () => void
+  onDelete: () => string | null
   onClose: () => void
 }
 
 function TaskActions({ task, onEdit, onDelete, onClose }: TaskActionsProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
+  const dialogRef = useModalDialog()
 
   const [isConfirming, setIsConfirming] = useState(false)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-
-    if (!dialog) return
-
-    if (!dialog.open) {
-      dialog.showModal()
-    }
-
-    return () => {
-      dialog.close()
-    }
-  }, [])
+  const [error, setError] = useState<string | null>(null)
 
   return (
     <dialog
@@ -41,7 +29,12 @@ function TaskActions({ task, onEdit, onDelete, onClose }: TaskActionsProps) {
       aria-labelledby="task-actions-title"
       onCancel={(event) => {
         event.preventDefault()
-        onClose()
+        if (isConfirming) {
+          setIsConfirming(false)
+          setError(null)
+        } else {
+          onClose()
+        }
       }}
     >
       <div className={styles.header}>
@@ -62,12 +55,24 @@ function TaskActions({ task, onEdit, onDelete, onClose }: TaskActionsProps) {
             Задача «{task.title}» будет удалена без возможности восстановления.
           </p>
 
+          {error && (
+            <p className={styles.error} role="alert">
+              {error}
+            </p>
+          )}
+
           <div className={styles.actions}>
-            <Button variant="secondary" onClick={onClose}>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                setIsConfirming(false)
+                setError(null)
+              }}
+            >
               Отмена
             </Button>
 
-            <Button variant="danger" onClick={onDelete}>
+            <Button variant="danger" onClick={() => setError(onDelete())}>
               <Trash2 size={18} aria-hidden="true" />
               Удалить
             </Button>
