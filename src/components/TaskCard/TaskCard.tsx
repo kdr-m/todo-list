@@ -81,7 +81,7 @@ function TaskCard({ task, onToggle, onMenu, list, showDate = true }: TaskCardPro
               <span>{list.name}</span>
             </span>
           )}
-          {formattedDate && (
+          {shouldShowDate && (
             <div className={`${styles.date} ${isOverdue ? styles.overdueDate : ''}`}>
               <CalendarDays size={15} aria-hidden="true" />
 
