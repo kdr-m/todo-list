@@ -252,3 +252,21 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* Cards inside narrow containers */
+
+@container (max-width: 560px) {
+  .metadata {
+    order: 1;
+    flex-basis: calc(100% - 52px);
+    margin-left: 52px;
+  }
+
+  .title {
+    font-size: var(--font-size-sm);
+  }
+
+  .listBadge {
+    max-width: 100%;
+  }
+}

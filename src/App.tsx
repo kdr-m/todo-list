@@ -132,6 +132,7 @@ function App() {
 
   const visibleTasks = filterTasksByQuery(sectionTasks, searchQuery)
   const isSearching = searchQuery.trim().length > 0
+  const showDailySummary = (view === 'all' || view === 'today') && !isSearching
   const taskGroups = view === 'all' || isListView(view) ? groupTasksByDate(visibleTasks, today) : []
 
   // Navigation
@@ -365,105 +366,118 @@ function App() {
               </div>
             )}
           </div>
-          {(view === 'all' || view === 'today') && !isSearching && (
-            <div className={styles.progressArea}>
-              <DailyProgress stats={dailyProgress} />
-            </div>
-          )}
-          {view === 'calendar' && (
-            <Calendar
-              tasks={tasks}
-              lists={lists}
-              today={today}
-              selectedDate={selectedCalendarDate}
-              onDateChange={setSelectedCalendarDate}
-              onToggle={toggleTask}
-              onMenu={setActionTaskId}
-              onCreate={openForm}
-            />
-          )}
-          {isSearching && view !== 'calendar' && (
-            <p className={styles.searchResult} role="status">
-              Найдено: {visibleTasks.length}
-            </p>
-          )}
 
-          {(view === 'all' || isListView(view)) && taskGroups.length > 0 && (
-            <div className={styles.taskGroups}>
-              {taskGroups.map((group) => (
-                <TaskGroup
-                  key={group.id}
-                  title={group.title}
-                  tasks={group.tasks}
+          <div
+            className={`${styles.dashboard} ${showDailySummary ? styles.dashboardWithSummary : ''}`}
+          >
+            <div className={styles.taskArea}>
+              {view === 'calendar' && (
+                <Calendar
+                  tasks={tasks}
                   lists={lists}
-                  isOverdue={group.id === 'overdue'}
+                  today={today}
+                  selectedDate={selectedCalendarDate}
+                  onDateChange={setSelectedCalendarDate}
+                  onToggle={toggleTask}
+                  onMenu={setActionTaskId}
+                  onCreate={openForm}
+                />
+              )}
+
+              {isSearching && view !== 'calendar' && (
+                <p className={styles.searchResult} role="status">
+                  Найдено: {visibleTasks.length}
+                </p>
+              )}
+
+              {(view === 'all' || isListView(view)) && taskGroups.length > 0 && (
+                <div className={styles.taskGroups}>
+                  {taskGroups.map((group) => (
+                    <TaskGroup
+                      key={group.id}
+                      title={group.title}
+                      tasks={group.tasks}
+                      lists={lists}
+                      isOverdue={group.id === 'overdue'}
+                      onToggle={toggleTask}
+                      onMenu={setActionTaskId}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {(view === 'today' || view === 'completed') && visibleTasks.length > 0 && (
+                <TaskList
+                  tasks={visibleTasks}
+                  lists={lists}
                   onToggle={toggleTask}
                   onMenu={setActionTaskId}
                 />
-              ))}
+              )}
+
+              {isSearching && visibleTasks.length === 0 && view !== 'calendar' && (
+                <div className={styles.searchEmpty}>
+                  <EmptyState
+                    title="Ничего не найдено"
+                    description="Попробуй изменить поисковый запрос"
+                  />
+
+                  <Button variant="secondary" onClick={() => setSearchQuery('')}>
+                    Очистить поиск
+                  </Button>
+                </div>
+              )}
+
+              {!isSearching && view === 'all' && visibleTasks.length === 0 && (
+                <EmptyState
+                  title={tasks.length ? 'Нет активных задач' : 'Пока нет задач'}
+                  description="Добавь задачу, чтобы начать планировать день"
+                  onCreate={openForm}
+                />
+              )}
+
+              {!isSearching && view === 'today' && visibleTasks.length === 0 && (
+                <EmptyState
+                  title="На сегодня задач нет"
+                  description="Самое время запланировать что-нибудь полезное"
+                  onCreate={openForm}
+                />
+              )}
+
+              {!isSearching && view === 'completed' && visibleTasks.length === 0 && (
+                <EmptyState
+                  title="Пока нет выполненных задач"
+                  description="Здесь будут отображаться твои завершённые задачи"
+                />
+              )}
+
+              {!isSearching && isListView(view) && visibleTasks.length === 0 && (
+                <EmptyState
+                  title="В списке пока нет задач"
+                  description="Добавь первую задачу в этот список"
+                  onCreate={openForm}
+                />
+              )}
             </div>
-          )}
 
-          {(view === 'today' || view === 'completed') && visibleTasks.length > 0 && (
-            <TaskList
-              tasks={visibleTasks}
-              lists={lists}
-              onToggle={toggleTask}
-              onMenu={setActionTaskId}
-            />
-          )}
+            {showDailySummary && (
+              <div className={styles.dashboardAside}>
+                <div className={styles.progressArea}>
+                  <DailyProgress stats={dailyProgress} />
+                </div>
 
-          {isSearching && visibleTasks.length === 0 && view !== 'calendar' && (
-            <div className={styles.searchEmpty}>
-              <EmptyState
-                title="Ничего не найдено"
-                description="Попробуй изменить поисковый запрос"
-              />
-
-              <Button variant="secondary" onClick={() => setSearchQuery('')}>
-                Очистить поиск
-              </Button>
-            </div>
-          )}
-
-          {!isSearching && view === 'all' && visibleTasks.length === 0 && (
-            <EmptyState
-              title={tasks.length ? 'Нет активных задач' : 'Пока нет задач'}
-              description="Добавь задачу, чтобы начать планировать день"
-              onCreate={openForm}
-            />
-          )}
-
-          {!isSearching && view === 'today' && visibleTasks.length === 0 && (
-            <EmptyState
-              title="На сегодня задач нет"
-              description="Самое время запланировать что-нибудь полезное"
-              onCreate={openForm}
-            />
-          )}
-
-          {!isSearching && view === 'completed' && visibleTasks.length === 0 && (
-            <EmptyState
-              title="Пока нет выполненных задач"
-              description="Здесь будут отображаться твои завершённые задачи"
-            />
-          )}
-          {!isSearching && isListView(view) && visibleTasks.length === 0 && (
-            <EmptyState
-              title="В списке пока нет задач"
-              description="Добавь первую задачу в этот список"
-              onCreate={openForm}
-            />
-          )}
-          {(view === 'all' || view === 'today') && !isSearching && (
-            <DailySchedule
-              tasks={tasks}
-              lists={lists}
-              date={today}
-              onToggle={toggleTask}
-              onMenu={setActionTaskId}
-            />
-          )}
+                <div className={styles.scheduleArea}>
+                  <DailySchedule
+                    tasks={tasks}
+                    lists={lists}
+                    date={today}
+                    onToggle={toggleTask}
+                    onMenu={setActionTaskId}
+                  />
+                </div>
+              </div>
+            )}
+          </div>
         </section>
       </main>
 

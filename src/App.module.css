@@ -318,15 +318,70 @@
   font-size: var(--font-size-sm);
 }
 
-/* Daily progress */
+/* Dashboard layout */
 
-.progressArea {
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'tasks';
+  gap: var(--space-6);
+
   min-width: 0;
-  margin-bottom: var(--space-6);
 }
 
-@media (min-width: 1025px) {
-  .progressArea {
-    margin-bottom: var(--space-8);
+.dashboardWithSummary {
+  grid-template-areas:
+    'progress'
+    'tasks'
+    'schedule';
+}
+
+.taskArea {
+  grid-area: tasks;
+
+  min-width: 0;
+
+  container-type: inline-size;
+}
+
+.dashboardAside {
+  display: contents;
+}
+
+.progressArea {
+  grid-area: progress;
+
+  min-width: 0;
+
+  container-type: inline-size;
+}
+
+.scheduleArea {
+  grid-area: schedule;
+
+  min-width: 0;
+}
+
+/* Wide desktop */
+
+@media (min-width: 1280px) {
+  .dashboardWithSummary {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(320px, 360px);
+
+    grid-template-areas: 'tasks summary';
+
+    align-items: start;
+  }
+
+  .dashboardAside {
+    grid-area: summary;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+
+    min-width: 0;
   }
 }
