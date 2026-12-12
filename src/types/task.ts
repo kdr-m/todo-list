@@ -15,4 +15,4 @@ export interface Task {
   completedAt: string | null
 }
 
-export type TaskDraft = Pick<Task, 'title' | 'description' | 'dueDate' | 'dueTime'>
+export type TaskDraft = Pick<Task, 'title' | 'description' | 'dueDate' | 'dueTime' | 'listId'>

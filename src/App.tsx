@@ -24,10 +24,15 @@ import {
   filterTasksByQuery,
 } from './utils/tasks'
 
-import type { View, TaskCounts } from './types/view'
+import type { View, ActiveView, TaskCounts } from './types/view'
 import type { Task, TaskDraft } from './types/task'
 
 import styles from './App.module.css'
+
+import { DEFAULT_LISTS } from './constants/lists'
+import ListNavigation from './components/ListNavigation/ListNavigation'
+import { isListView } from './types/view'
+import type { ListCounts } from './types/list'
 
 const viewTitles: Record<View, string> = {
   all: 'Все задачи',
@@ -43,7 +48,7 @@ const filters = [
 ] as const
 
 function App() {
-  const [view, setView] = useState<View>('all')
+  const [view, setView] = useState<ActiveView>('all')
   const [searchQuery, setSearchQuery] = useState('')
 
   const [isFormOpen, setIsFormOpen] = useState(false)
@@ -65,10 +70,13 @@ function App() {
   // Task filtering
 
   const activeTasks = tasks.filter((task) => !task.completed)
-
   const todayTasks = sortTasksByDate(activeTasks.filter((task) => task.dueDate === today))
-
   const completedTasks = sortCompletedTasks(tasks.filter((task) => task.completed))
+
+  const lists = DEFAULT_LISTS
+  const selectedListId = isListView(view) ? view.slice('list:'.length) : null
+  const selectedList = lists.find((list) => list.id === selectedListId)
+  const currentTitle = isListView(view) ? (selectedList?.name ?? 'Список') : viewTitles[view]
 
   // Navigation counters
 
@@ -78,29 +86,39 @@ function App() {
     completed: completedTasks.length,
   }
 
+  const listCounts: ListCounts = Object.fromEntries(
+    lists.map((list) => [list.id, activeTasks.filter((task) => task.listId === list.id).length]),
+  )
+
   // Search
 
-  const sectionTasks = {
-    all: activeTasks,
-    today: todayTasks,
-    completed: completedTasks,
-    calendar: [],
-  }[view]
+  const sectionTasks = isListView(view)
+    ? activeTasks.filter((task) => task.listId === selectedListId)
+    : {
+        all: activeTasks,
+        today: todayTasks,
+        completed: completedTasks,
+        calendar: [],
+      }[view]
 
   const visibleTasks = filterTasksByQuery(sectionTasks, searchQuery)
 
   const isSearching = searchQuery.trim().length > 0
 
-  const taskGroups = view === 'all' ? groupTasksByDate(visibleTasks, today) : []
+  const taskGroups = view === 'all' || isListView(view) ? groupTasksByDate(visibleTasks, today) : []
 
   // Navigation
 
-  function handleViewChange(nextView: View) {
+  function handleViewChange(nextView: ActiveView) {
     if (nextView !== view) {
       setSearchQuery('')
     }
 
     setView(nextView)
+  }
+
+  function handleListSelect(listId: string) {
+    handleViewChange(`list:${listId}`)
   }
 
   // Task form
@@ -126,6 +144,14 @@ function App() {
     closeForm()
     setSearchQuery('')
 
+    if (isListView(view)) {
+      if (draft.listId !== selectedListId) {
+        handleViewChange(draft.listId ? `list:${draft.listId}` : 'all')
+      }
+
+      return
+    }
+
     if (
       view === 'completed' ||
       view === 'calendar' ||
@@ -148,7 +174,16 @@ function App() {
 
   return (
     <div className={styles.app}>
-      <Navigation view={view} counts={counts} onViewChange={handleViewChange} onCreate={openForm} />
+      <Navigation
+        view={view}
+        counts={counts}
+        lists={lists}
+        listCounts={listCounts}
+        selectedListId={selectedListId}
+        onViewChange={handleViewChange}
+        onCreate={openForm}
+        onListSelect={handleListSelect}
+      />
 
       <main className={styles.main}>
         <header className={styles.header}>
@@ -180,10 +215,23 @@ function App() {
             ))}
           </nav>
         )}
+        {view !== 'calendar' && (
+          <details className={styles.mobileLists}>
+            <summary className={styles.mobileListsSummary}>
+              {selectedList ? `Список: ${selectedList.name}` : 'Мои списки'}
+            </summary>
 
+            <ListNavigation
+              lists={lists}
+              counts={listCounts}
+              selectedListId={selectedListId}
+              onSelect={handleListSelect}
+            />
+          </details>
+        )}
         <section className={styles.workspace}>
           <div className={styles.workspaceHeader}>
-            <h1 className={styles.title}>{viewTitles[view]}</h1>
+            <h1 className={styles.title}>{currentTitle}</h1>
 
             {sectionTasks.length > 0 && view !== 'completed' && view !== 'calendar' && (
               <div className="desktop-only">
@@ -201,7 +249,7 @@ function App() {
             </p>
           )}
 
-          {view === 'all' && taskGroups.length > 0 && (
+          {(view === 'all' || isListView(view)) && taskGroups.length > 0 && (
             <div className={styles.taskGroups}>
               {taskGroups.map((group) => (
                 <TaskGroup
@@ -255,6 +303,13 @@ function App() {
               description="Здесь будут отображаться твои завершённые задачи"
             />
           )}
+          {!isSearching && isListView(view) && visibleTasks.length === 0 && (
+            <EmptyState
+              title="В списке пока нет задач"
+              description="Добавь первую задачу в этот список"
+              onCreate={openForm}
+            />
+          )}
         </section>
       </main>
 
@@ -263,6 +318,8 @@ function App() {
           key={editingTask?.id ?? 'new'}
           task={editingTask ?? undefined}
           initialDate={view === 'today' ? today : ''}
+          lists={lists}
+          initialListId={selectedListId}
           onSave={handleSaveTask}
           onClose={closeForm}
         />

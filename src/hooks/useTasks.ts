@@ -72,7 +72,7 @@ export function useTasks() {
       dueDate: draft.dueDate,
       dueTime: draft.dueDate ? draft.dueTime : null,
 
-      listId: null,
+      listId: draft.listId,
       tagIds: [],
 
       createdAt: now,
@@ -114,13 +114,11 @@ export function useTasks() {
 
       return {
         ...task,
-
         title: draft.title.trim(),
         description: draft.description.trim(),
-
         dueDate: draft.dueDate,
         dueTime: draft.dueDate ? draft.dueTime : null,
-
+        listId: draft.listId,
         updatedAt: now,
       }
     })

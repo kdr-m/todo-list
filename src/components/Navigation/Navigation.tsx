@@ -1,15 +1,21 @@
 import { CalendarDays, CircleCheck, House, ListTodo, Plus } from 'lucide-react'
-
 import logo from '../../assets/images/logo.svg'
-import type { View, TaskCounts } from '../../types/view'
-
+import type { View, ActiveView, TaskCounts } from '../../types/view'
 import styles from './Navigation.module.css'
+import type { TaskListDefinition, ListCounts } from '../../types/list'
+import ListNavigation from '../ListNavigation/ListNavigation'
 
 interface NavigationProps {
-  view: View
+  view: ActiveView
   counts: TaskCounts
+
+  lists: TaskListDefinition[]
+  listCounts: ListCounts
+  selectedListId: string | null
+
   onViewChange: (view: View) => void
   onCreate: () => void
+  onListSelect: (id: string) => void
 }
 
 const navigationItems = [
@@ -35,7 +41,16 @@ const navigationItems = [
   },
 ] as const
 
-function Navigation({ view, counts, onViewChange, onCreate }: NavigationProps) {
+function Navigation({
+  view,
+  counts,
+  lists,
+  listCounts,
+  selectedListId,
+  onViewChange,
+  onCreate,
+  onListSelect,
+}: NavigationProps) {
   return (
     <>
       <aside className={styles.sidebar}>
@@ -73,6 +88,12 @@ function Navigation({ view, counts, onViewChange, onCreate }: NavigationProps) {
             <Plus size={18} />
           </button>
         </div>
+        <ListNavigation
+          lists={lists}
+          counts={listCounts}
+          selectedListId={selectedListId}
+          onSelect={onListSelect}
+        />
       </aside>
 
       <nav className={styles.bottomNav} aria-label="Мобильная навигация">

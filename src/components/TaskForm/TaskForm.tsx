@@ -4,15 +4,25 @@ import { X, Check } from 'lucide-react'
 import Button from '../Button/Button'
 import type { Task, TaskDraft } from '../../types/task'
 import styles from './TaskForm.module.css'
+import type { TaskListDefinition } from '../../types/list'
 
 interface TaskFormProps {
   initialDate?: string
   task?: Task
   onSave: (draft: TaskDraft) => void
   onClose: () => void
+  lists: TaskListDefinition[]
+  initialListId?: string | null
 }
 
-function TaskForm({ initialDate = '', task, onSave, onClose }: TaskFormProps) {
+function TaskForm({
+  initialDate = '',
+  task,
+  onSave,
+  onClose,
+  lists,
+  initialListId = null,
+}: TaskFormProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const [title, setTitle] = useState(task?.title ?? '')
   const [description, setDescription] = useState(task?.description ?? '')
@@ -20,6 +30,7 @@ function TaskForm({ initialDate = '', task, onSave, onClose }: TaskFormProps) {
   const [dueTime, setDueTime] = useState(task?.dueTime ?? '')
   const [error, setError] = useState('')
   const isEditing = Boolean(task)
+  const [listId, setListId] = useState(task ? (task.listId ?? '') : (initialListId ?? ''))
 
   useEffect(() => {
     const dialog = dialogRef.current
@@ -48,6 +59,7 @@ function TaskForm({ initialDate = '', task, onSave, onClose }: TaskFormProps) {
       description: description.trim(),
       dueDate: dueDate || null,
       dueTime: dueDate && dueTime ? dueTime : null,
+      listId: listId || null,
     })
   }
 
@@ -123,6 +135,25 @@ function TaskForm({ initialDate = '', task, onSave, onClose }: TaskFormProps) {
             maxLength={2000}
             onChange={(event) => setDescription(event.target.value)}
           />
+        </label>
+        <label className={styles.listField} htmlFor="task-list">
+          <span>Список</span>
+
+          <select
+            id="task-list"
+            name="listId"
+            className={styles.listSelect}
+            value={listId}
+            onChange={(event) => setListId(event.target.value)}
+          >
+            <option value="">Без списка</option>
+
+            {lists.map((list) => (
+              <option key={list.id} value={list.id}>
+                {list.name}
+              </option>
+            ))}
+          </select>
         </label>
 
         <div className={styles.dateFields}>
