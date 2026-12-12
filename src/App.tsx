@@ -15,6 +15,7 @@ import Toast from './components/Toast/Toast'
 import SearchBar from './components/SearchBar/SearchBar'
 import ListNavigation from './components/ListNavigation/ListNavigation'
 import ListForm from './components/ListForm/ListForm'
+import Calendar from './components/Calendar/Calendar'
 
 import { useTasks } from './hooks/useTasks'
 import { useLists } from './hooks/useLists'
@@ -51,6 +52,7 @@ const filters = [
 function App() {
   const [view, setView] = useState<ActiveView>('all')
   const [searchQuery, setSearchQuery] = useState('')
+  const [selectedCalendarDate, setSelectedCalendarDate] = useState(() => getLocalDate())
 
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingTask, setEditingTask] = useState<Task | null>(null)
@@ -352,7 +354,17 @@ function App() {
               </div>
             )}
           </div>
-
+          {view === 'calendar' && (
+            <Calendar
+              tasks={tasks}
+              lists={lists}
+              today={today}
+              selectedDate={selectedCalendarDate}
+              onDateChange={setSelectedCalendarDate}
+              onToggle={toggleTask}
+              onMenu={setActionTaskId}
+            />
+          )}
           {isSearching && view !== 'calendar' && (
             <p className={styles.searchResult} role="status">
               Найдено: {visibleTasks.length}
