@@ -317,3 +317,16 @@
 
   font-size: var(--font-size-sm);
 }
+
+/* Daily progress */
+
+.progressArea {
+  min-width: 0;
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 1025px) {
+  .progressArea {
+    margin-bottom: var(--space-8);
+  }
+}

@@ -16,7 +16,9 @@ import SearchBar from './components/SearchBar/SearchBar'
 import ListNavigation from './components/ListNavigation/ListNavigation'
 import ListForm from './components/ListForm/ListForm'
 import Calendar from './components/Calendar/Calendar'
+import DailyProgress from './components/DailyProgress/DailyProgress'
 
+import { getDailyProgress } from './utils/progress'
 import { useTasks } from './hooks/useTasks'
 import { useLists } from './hooks/useLists'
 import { getLocalDate } from './utils/date'
@@ -76,6 +78,7 @@ function App() {
   const actionTask = tasks.find((task) => task.id === actionTaskId)
 
   const today = getLocalDate()
+  const dailyProgress = getDailyProgress(tasks, today)
   const initialTaskDate = view === 'calendar' ? selectedCalendarDate : view === 'today' ? today : ''
 
   const currentDate = new Intl.DateTimeFormat('ru-RU', {
@@ -361,6 +364,11 @@ function App() {
               </div>
             )}
           </div>
+          {(view === 'all' || view === 'today') && !isSearching && (
+            <div className={styles.progressArea}>
+              <DailyProgress stats={dailyProgress} />
+            </div>
+          )}
           {view === 'calendar' && (
             <Calendar
               tasks={tasks}
