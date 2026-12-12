@@ -54,8 +54,12 @@ export function getProgressMessage(stats: DailyProgressStats): string {
     return 'Осталось совсем немного!'
   }
 
-  if (percentage >= 50) {
+  if (completed * 2 > total) {
     return 'Больше половины уже позади!'
+  }
+
+  if (completed * 2 === total) {
+    return 'Половина задач уже выполнена!'
   }
 
   return 'Каждый маленький шаг имеет значение!'

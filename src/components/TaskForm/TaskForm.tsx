@@ -88,101 +88,103 @@ function TaskForm({
       </div>
 
       <form className={styles.form} onSubmit={handleSubmit}>
-        <label className={styles.field}>
-          <span>
-            Название задачи
-            <span className={styles.required}> *</span>
-          </span>
-
-          <input
-            className={styles.input}
-            id="task-title"
-            name="title"
-            type="text"
-            value={title}
-            placeholder="Что нужно сделать?"
-            maxLength={150}
-            required
-            aria-invalid={Boolean(error && !title.trim())}
-            aria-describedby={error ? 'task-form-error' : undefined}
-            onChange={(event) => {
-              setTitle(event.target.value)
-              setError('')
-            }}
-          />
-        </label>
-
-        {error && (
-          <p id="task-form-error" className={styles.error} role="alert">
-            {error}
-          </p>
-        )}
-
-        <label className={styles.field}>
-          <span>Описание</span>
-
-          <textarea
-            className={styles.textarea}
-            id="task-description"
-            name="description"
-            value={description}
-            placeholder="Добавить подробности..."
-            rows={4}
-            maxLength={2000}
-            onChange={(event) => setDescription(event.target.value)}
-          />
-        </label>
-        <label className={styles.field} htmlFor="task-list">
-          <span>Список</span>
-
-          <select
-            id="task-list"
-            name="listId"
-            className={styles.input}
-            value={listId}
-            onChange={(event) => setListId(event.target.value)}
-            disabled={listsUnavailable}
-          >
-            <option value="">Без списка</option>
-
-            {lists.map((list) => (
-              <option key={list.id} value={list.id}>
-                {list.name}
-              </option>
-            ))}
-            {listId && !lists.some((list) => list.id === listId) && (
-              <option value={listId}>Недоступный список</option>
-            )}
-          </select>
-        </label>
-
-        <div className={styles.dateFields}>
+        <div className={styles.fields}>
           <label className={styles.field}>
-            <span>Дата</span>
+            <span>
+              Название задачи
+              <span className={styles.required}> *</span>
+            </span>
 
             <input
               className={styles.input}
-              id="task-date"
-              name="dueDate"
-              type="date"
-              value={dueDate}
-              onChange={(event) => handleDateChange(event.target.value)}
+              id="task-title"
+              name="title"
+              type="text"
+              value={title}
+              placeholder="Что нужно сделать?"
+              maxLength={150}
+              required
+              aria-invalid={Boolean(error && !title.trim())}
+              aria-describedby={error ? 'task-form-error' : undefined}
+              onChange={(event) => {
+                setTitle(event.target.value)
+                setError('')
+              }}
             />
           </label>
+
+          {error && (
+            <p id="task-form-error" className={styles.error} role="alert">
+              {error}
+            </p>
+          )}
 
           <label className={styles.field}>
-            <span>Время</span>
+            <span>Описание</span>
 
-            <input
-              className={styles.input}
-              id="task-time"
-              name="dueTime"
-              type="time"
-              value={dueTime}
-              disabled={!dueDate}
-              onChange={(event) => setDueTime(event.target.value)}
+            <textarea
+              className={styles.textarea}
+              id="task-description"
+              name="description"
+              value={description}
+              placeholder="Добавить подробности..."
+              rows={3}
+              maxLength={2000}
+              onChange={(event) => setDescription(event.target.value)}
             />
           </label>
+          <label className={styles.field} htmlFor="task-list">
+            <span>Список</span>
+
+            <select
+              id="task-list"
+              name="listId"
+              className={styles.input}
+              value={listId}
+              onChange={(event) => setListId(event.target.value)}
+              disabled={listsUnavailable}
+            >
+              <option value="">Без списка</option>
+
+              {lists.map((list) => (
+                <option key={list.id} value={list.id}>
+                  {list.name}
+                </option>
+              ))}
+              {listId && !lists.some((list) => list.id === listId) && (
+                <option value={listId}>Недоступный список</option>
+              )}
+            </select>
+          </label>
+
+          <div className={styles.dateFields}>
+            <label className={styles.field}>
+              <span>Дата</span>
+
+              <input
+                className={styles.input}
+                id="task-date"
+                name="dueDate"
+                type="date"
+                value={dueDate}
+                onChange={(event) => handleDateChange(event.target.value)}
+              />
+            </label>
+
+            <label className={styles.field}>
+              <span>Время</span>
+
+              <input
+                className={styles.input}
+                id="task-time"
+                name="dueTime"
+                type="time"
+                value={dueTime}
+                disabled={!dueDate}
+                onChange={(event) => setDueTime(event.target.value)}
+              />
+            </label>
+          </div>
         </div>
 
         <div className={styles.actions}>

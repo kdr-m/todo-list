@@ -49,7 +49,14 @@ function DailySchedule({ tasks, lists, date, onToggle, onMenu }: DailySchedulePr
         </div>
 
         <div className={styles.taskContent} style={{ borderLeftColor: color }}>
-          <TaskCard task={task} list={list} showDate={false} onToggle={onToggle} onMenu={onMenu} />
+          <TaskCard
+            task={task}
+            list={list}
+            showDate={false}
+            compact
+            onToggle={onToggle}
+            onMenu={onMenu}
+          />
         </div>
       </li>
     )

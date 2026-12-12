@@ -5,7 +5,7 @@
   gap: var(--space-2);
 
   min-height: 44px;
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-2) var(--space-4);
 
   border: 1px solid transparent;
   border-radius: var(--radius-md);
@@ -25,7 +25,7 @@
 
 .primary {
   color: var(--color-white);
-  background: linear-gradient(110deg, #456fc4, #7760c9 55%, #a352a5);
+  background: var(--gradient-primary);
   box-shadow: var(--shadow-sm);
 }
 
@@ -41,7 +41,7 @@
 
 .danger {
   color: var(--color-white);
-  background: #b83c66;
+  background: #b34269;
 }
 
 /* Interactive states */
@@ -50,6 +50,10 @@
   .button:hover:not(:disabled) {
     filter: brightness(1.05);
     box-shadow: var(--shadow-md);
+  }
+
+  .primary:hover:not(:disabled) {
+    filter: brightness(0.98);
   }
 }
 

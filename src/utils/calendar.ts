@@ -16,7 +16,10 @@ export function getCalendarDays(selectedDate: string): CalendarDay[] {
 
   const offset = (firstDay.getDay() + 6) % 7
 
-  return Array.from({ length: 42 }, (_, index) => {
+  const daysInMonth = new Date(year, month + 1, 0).getDate()
+  const cellCount = Math.ceil((offset + daysInMonth) / 7) * 7
+
+  return Array.from({ length: cellCount }, (_, index) => {
     const date = new Date(year, month, 1 - offset + index)
 
     return {

@@ -12,7 +12,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
 
-  background: var(--color-background);
+  background: linear-gradient(145deg, #ffffff, #f7f5fc);
   color: var(--color-text-primary);
   box-shadow: var(--shadow-lg);
 }
@@ -28,7 +28,7 @@
   justify-content: space-between;
   gap: var(--space-3);
 
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
 }
 
 .title {
@@ -43,8 +43,8 @@
   place-items: center;
   flex-shrink: 0;
 
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
 
   border: none;
   border-radius: var(--radius-md);
@@ -58,7 +58,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  gap: var(--space-4);
 }
 
 .field {

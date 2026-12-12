@@ -13,9 +13,17 @@ interface TaskCardProps {
   onMenu: (id: string) => void
   list?: TaskListDefinition
   showDate?: boolean
+  compact?: boolean
 }
 
-function TaskCard({ task, onToggle, onMenu, list, showDate = true }: TaskCardProps) {
+function TaskCard({
+  task,
+  onToggle,
+  onMenu,
+  list,
+  showDate = true,
+  compact = false,
+}: TaskCardProps) {
   const [isExpanded, setIsExpanded] = useState(false)
 
   const checkboxId = useId()
@@ -28,7 +36,9 @@ function TaskCard({ task, onToggle, onMenu, list, showDate = true }: TaskCardPro
   const ListIconComponent = list ? LIST_ICONS[list.icon] : null
 
   return (
-    <article className={`${styles.card} ${task.completed ? styles.completed : ''}`}>
+    <article
+      className={`${styles.card} ${task.completed ? styles.completed : ''} ${compact ? styles.compact : ''}`}
+    >
       <label className={styles.taskContent}>
         <input
           id={checkboxId}

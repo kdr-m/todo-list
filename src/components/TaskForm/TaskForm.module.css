@@ -10,15 +10,20 @@
   margin: 0 auto;
   padding: var(--space-6);
 
-  overflow-y: auto;
+  overflow: hidden;
 
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xxl) var(--radius-xxl) 0 0;
 
-  background: linear-gradient(145deg, #ffffff, #f5f2ff);
+  background: linear-gradient(145deg, #ffffff, #f7f5fc);
 
   color: var(--color-text-primary);
   box-shadow: var(--shadow-lg);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
 }
 
 .dialog::backdrop {
@@ -32,7 +37,8 @@
   justify-content: space-between;
   gap: var(--space-3);
 
-  margin-bottom: var(--space-6);
+  flex-shrink: 0;
+  margin-bottom: var(--space-3);
 }
 
 .title {
@@ -57,7 +63,22 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--space-2);
+}
+
+.fields {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+  margin: -4px;
+  scroll-padding: 4px;
 }
 
 .field {
@@ -114,7 +135,7 @@
 }
 
 .textarea {
-  min-height: 100px;
+  min-height: 72px;
   resize: vertical;
 }
 
@@ -136,7 +157,10 @@
   grid-template-columns: 1fr 1.5fr;
   gap: var(--space-3);
 
-  margin-top: var(--space-3);
+  flex-shrink: 0;
+  margin-top: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
 }
 
 @media (max-width: 380px) {
@@ -144,9 +168,20 @@
     padding: var(--space-4);
   }
 
-  .dateFields,
-  .actions {
+  .dateFields {
     grid-template-columns: 1fr;
+  }
+
+  .actions {
+    gap: var(--space-2);
+  }
+
+  .actions button {
+    padding-inline: var(--space-2);
+  }
+
+  .actions svg {
+    display: none;
   }
 }
 
@@ -162,5 +197,27 @@
     margin: 0;
 
     border-radius: var(--radius-xl);
+  }
+}
+
+@media (max-width: 1024px) {
+  .dialog {
+    padding: var(--space-4);
+    padding-bottom: max(var(--space-4), env(safe-area-inset-bottom, 0px));
+    max-height: 95vh;
+    max-height: 95dvh;
+  }
+
+  .field {
+    gap: var(--space-1);
+  }
+
+  .input,
+  .textarea {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .textarea {
+    height: 72px;
   }
 }

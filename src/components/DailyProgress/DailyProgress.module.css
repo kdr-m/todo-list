@@ -1,252 +1,168 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-
+  gap: var(--space-3);
   width: 100%;
-  max-width: 560px;
   min-width: 0;
-  padding: var(--space-5);
-
+  padding: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
-
-  background: var(--gradient-soft);
+  background: var(--gradient-progress);
   box-shadow: var(--shadow-sm);
 }
-
-/* Main content */
-
 .main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
-
 .content {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-2);
-
+  gap: var(--space-1);
   min-width: 0;
 }
-
 .eyebrow {
   color: var(--color-text-secondary);
-
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
 }
-
 .title {
-  margin: 0;
-
   color: var(--color-primary);
-
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-
   line-height: 1.3;
 }
-
 .message {
-  margin: 0;
-
   color: var(--color-text-secondary);
-
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-xs);
   line-height: 1.5;
 }
-
-/* Circular progress */
-
 .progress {
   position: relative;
-
   flex-shrink: 0;
-
-  width: 120px;
+  width: 96px;
   aspect-ratio: 1;
 }
-
 .ring {
   display: block;
-
   width: 100%;
   height: 100%;
 }
-
 .track {
-  stroke: rgba(255, 255, 255, 0.8);
+  stroke: rgba(255, 255, 255, 0.82);
 }
-
 .indicator {
   transition:
     stroke-dashoffset 500ms ease,
     opacity var(--transition-fast);
 }
-
 .percentage {
   position: absolute;
   inset: 0;
-
   display: grid;
   place-items: center;
-
   color: var(--color-primary);
-
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-
   font-variant-numeric: tabular-nums;
 }
-
-/* Statistics */
-
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-
+  gap: 4px;
   margin: 0;
-  padding-top: var(--space-4);
-
+  padding-top: var(--space-2);
   border-top: 1px solid var(--color-border);
 }
-
 .stat {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-1);
-
+  gap: 2px;
   min-width: 0;
-
   text-align: center;
 }
-
 .stat + .stat {
   border-left: 1px solid var(--color-border);
 }
-
 .statLabel {
   color: var(--color-text-secondary);
-
   font-size: var(--font-size-xs);
+  overflow-wrap: anywhere;
 }
-
 .statValue {
   order: -1;
-
   margin: 0;
-
   color: var(--color-primary);
-
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
-
 .completed {
   color: var(--color-success);
 }
+@container (max-width: 340px) {
+  .card {
+    padding: var(--space-3);
+  }
+  .progress {
+    width: 84px;
+  }
+  .title {
+    font-size: 18px;
+  }
+}
+@container (min-width: 560px) {
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
 
-/* Small mobile screens */
+  .stats {
+    padding-top: 0;
+    padding-left: var(--space-3);
+    border-top: 0;
+    border-left: 1px solid var(--color-border);
+  }
+}
 
 @media (max-width: 480px) {
   .card {
-    gap: var(--space-3);
-
-    padding: var(--space-4);
-  }
-
-  .main {
-    gap: var(--space-3);
-  }
-
-  .title {
-    font-size: var(--font-size-lg);
-  }
-
-  .progress {
-    width: 96px;
-  }
-
-  .percentage {
-    font-size: var(--font-size-lg);
-  }
-
-  .statValue {
-    font-size: var(--font-size-lg);
-  }
-}
-
-/* Extra small mobile screens */
-
-@media (max-width: 360px) {
-  .card {
+    gap: var(--space-1);
     padding: var(--space-3);
   }
 
-  .progress {
-    width: 84px;
+  .content {
+    gap: 2px;
   }
 
-  .message {
-    font-size: var(--font-size-xs);
-  }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-  .indicator {
-    transition: none;
-  }
-}
-
-/* Progress inside a narrow column */
-
-@container (max-width: 400px) {
-  .card {
-    gap: var(--space-3);
-    padding: var(--space-4);
-  }
-
-  .main {
-    gap: var(--space-2);
-  }
-
-  .title {
-    font-size: var(--font-size-lg);
-  }
-
-  .progress {
-    width: 84px;
-  }
-
-  .percentage {
-    font-size: var(--font-size-lg);
-  }
-
-  .statValue {
-    font-size: var(--font-size-lg);
-  }
-
-  .message {
-    font-size: var(--font-size-xs);
-  }
-}
-
-@container (max-width: 300px) {
-  .card {
-    padding: var(--space-3);
+  .eyebrow {
+    display: none;
   }
 
   .progress {
     width: 76px;
+  }
+
+  .percentage {
+    font-size: var(--font-size-md);
+  }
+
+  .stats {
+    padding-top: var(--space-1);
+  }
+
+  .stat {
+    gap: 0;
+  }
+
+  .statValue {
+    font-size: var(--font-size-md);
   }
 }

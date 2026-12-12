@@ -21,35 +21,35 @@
   --color-blue-muted: #8ea1c7;
   --color-lavender: #e6d8ff;
   --color-pink: #ffd8ee;
-  --color-primary: #3f4b73;
+  --color-primary: #344261;
   --color-white: #ffffff;
 
   /* Text colors */
-  --color-text-primary: #3f4b73;
-  --color-text-secondary: #65708b;
-  --color-text-muted: #727d97;
+  --color-text-primary: #344261;
+  --color-text-secondary: #586681;
+  --color-text-muted: #66728b;
 
   /* Accent colors */
-  --color-accent: #6965d9;
+  --color-accent: #5959b8;
   --color-accent-blue: #729bf5;
   --color-accent-purple: #a78bf5;
 
   /* Status colors */
-  --color-success: #278657;
+  --color-success: #20734a;
   --color-success-light: #e3f7eb;
-  --color-danger: #c84b76;
+  --color-danger: #b33d66;
   --color-danger-light: #ffe4ed;
 
   /* Borders and surfaces */
-  --color-border: rgba(142, 161, 199, 0.25);
-  --color-card: rgba(255, 255, 255, 0.75);
+  --color-border: rgba(112, 132, 175, 0.2);
+  --color-card: rgba(255, 255, 255, 0.86);
 
   /* Gradients */
-  --gradient-primary: linear-gradient(110deg, #729bf5 0%, #9c8bf5 55%, #d8a5ee 100%);
+  --gradient-primary: linear-gradient(110deg, #5273bd 0%, #7563bb 55%, #9b5b9c 100%);
 
-  --gradient-soft: linear-gradient(120deg, #d6e3ff 0%, #e6d8ff 55%, #ffd8ee 100%);
+  --gradient-soft: linear-gradient(120deg, #e0e9ff 0%, #e9e1fa 55%, #f9e3f0 100%);
 
-  --gradient-progress: linear-gradient(120deg, #90b8ff 0%, #b5a2f6 55%, #f5b5df 100%);
+  --gradient-progress: linear-gradient(125deg, #d4e4ff 0%, #e3dcfa 55%, #f9dff0 100%);
 
   /* Spacing */
   --space-1: 4px;
@@ -72,7 +72,7 @@
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(63, 75, 115, 0.06);
+  --shadow-sm: 0 2px 8px rgba(63, 75, 115, 0.045);
   --shadow-md: 0 6px 20px rgba(63, 75, 115, 0.09);
   --shadow-lg: 0 12px 40px rgba(63, 75, 115, 0.12);
 
@@ -82,8 +82,8 @@
   --transition-slow: 350ms ease;
 
   /* Layout */
-  --sidebar-width: 240px;
+  --sidebar-width: 216px;
   --details-width: 300px;
-  --bottom-nav-height: 76px;
+  --bottom-nav-height: 68px;
   --content-max-width: 1600px;
 }

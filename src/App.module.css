@@ -20,12 +20,12 @@
   flex-direction: column;
   gap: var(--space-2);
 
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
 }
 
 .logo {
   display: block;
-  width: 150px;
+  width: 132px;
   height: auto;
 }
 
@@ -39,7 +39,7 @@
   align-items: center;
   gap: var(--space-2);
 
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
 }
 
 .filter {
@@ -48,7 +48,8 @@
   justify-content: center;
   gap: var(--space-1);
   min-width: 0;
-  flex: 1;
+  flex: 1 1 0;
+  white-space: nowrap;
   min-height: 44px;
   padding: var(--space-2);
 
@@ -68,7 +69,7 @@
 
 .activeFilter {
   color: var(--color-white);
-  background: var(--color-primary);
+  background: #52658e;
   border-color: transparent;
 }
 
@@ -96,7 +97,7 @@
 .taskGroups {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
 /* Tablet */
@@ -108,11 +109,7 @@
   }
 
   .logo {
-    width: 170px;
-  }
-
-  .filters {
-    max-width: 600px;
+    width: 150px;
   }
 
   .filter {
@@ -175,15 +172,11 @@
   }
 
   .workspaceHeader {
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-4);
   }
 
   .title {
     font-size: var(--font-size-xxl);
-  }
-
-  .taskGroups {
-    gap: var(--space-8);
   }
 }
 
@@ -248,7 +241,7 @@
 
 .mobileLists {
   margin-bottom: var(--space-4);
-  padding: var(--space-3);
+  padding: var(--space-1) var(--space-3);
 
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -258,13 +251,41 @@
 
 .mobileListsSummary {
   overflow-wrap: anywhere;
-  padding: var(--space-2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-1);
+  list-style: none;
 
   color: var(--color-primary);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
 
   cursor: pointer;
+}
+
+.mobileListsSummary::-webkit-details-marker {
+  display: none;
+}
+
+.mobileListsSummary span {
+  flex: 1;
+  min-width: 0;
+}
+
+.mobileListsIcon,
+.mobileListsChevron {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.mobileListsChevron {
+  transition: transform var(--transition-fast);
+}
+
+.mobileLists[open] .mobileListsChevron {
+  transform: rotate(180deg);
 }
 
 .mobileLists[open] .mobileListsSummary {
@@ -324,7 +345,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: 'tasks';
-  gap: var(--space-6);
+  gap: var(--space-5);
 
   min-width: 0;
 }
@@ -368,7 +389,7 @@
   .dashboardWithSummary {
     grid-template-columns:
       minmax(0, 1fr)
-      minmax(320px, 360px);
+      minmax(300px, 340px);
 
     grid-template-areas: 'tasks summary';
 
@@ -383,5 +404,59 @@
     gap: var(--space-5);
 
     min-width: 0;
+  }
+}
+
+/* Mobile dashboard: one progress card, before the filters. */
+@media (max-width: 1024px) {
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .dashboard {
+    display: contents;
+  }
+
+  .progressArea,
+  .filters,
+  .mobileLists,
+  .workspaceHeader,
+  .taskArea,
+  .scheduleArea {
+    grid-area: auto;
+    min-width: 0;
+    margin-bottom: 0;
+  }
+
+  .progressArea {
+    order: -1;
+  }
+
+  .scheduleArea {
+    margin-top: var(--space-2);
+  }
+}
+
+@media (max-width: 380px) {
+  .filters {
+    gap: var(--space-1);
+  }
+
+  .filter {
+    gap: 3px;
+    padding-inline: 5px;
+  }
+
+  .filter:nth-child(2) {
+    flex-grow: 1.2;
+  }
+
+  .filterCount {
+    min-width: 18px;
+    min-height: 18px;
+    padding-inline: 3px;
+    font-size: 11px;
   }
 }

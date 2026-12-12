@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 
-import { Plus } from 'lucide-react'
+import { ChevronDown, Folder, Plus } from 'lucide-react'
 
 import logo from './assets/images/logo.svg'
 
@@ -311,49 +311,51 @@ function App() {
           </p>
         )}
 
-        {view !== 'calendar' && (
-          <nav className={styles.filters} aria-label="Фильтры задач">
-            {filters.map(({ id, label }) => (
-              <button
-                key={id}
-                type="button"
-                className={`${styles.filter} ${view === id ? styles.activeFilter : ''}`}
-                aria-pressed={view === id}
-                onClick={() => handleViewChange(id)}
-              >
-                <span>{label}</span>
-
-                <span className={styles.filterCount}>{counts[id]}</span>
-              </button>
-            ))}
-          </nav>
-        )}
-        {view !== 'calendar' && (
-          <details ref={mobileListsRef} className={styles.mobileLists}>
-            <summary className={styles.mobileListsSummary}>
-              {selectedList ? `Список: ${selectedList.name}` : 'Мои списки'}
-            </summary>
-
-            <ListNavigation
-              lists={lists}
-              counts={listCounts}
-              selectedListId={selectedListId}
-              onSelect={handleMobileListSelect}
-              onManage={openListEditor}
-            />
-
-            <button
-              type="button"
-              className={styles.mobileCreateList}
-              disabled={!canManageLists}
-              onClick={openListForm}
-            >
-              <Plus size={18} aria-hidden="true" />
-              Создать список
-            </button>
-          </details>
-        )}
         <section className={styles.workspace}>
+          {view !== 'calendar' && (
+            <nav className={styles.filters} aria-label="Фильтры задач">
+              {filters.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  className={`${styles.filter} ${view === id ? styles.activeFilter : ''}`}
+                  aria-pressed={view === id}
+                  onClick={() => handleViewChange(id)}
+                >
+                  <span>{label}</span>
+
+                  <span className={styles.filterCount}>{counts[id]}</span>
+                </button>
+              ))}
+            </nav>
+          )}
+          {view !== 'calendar' && (
+            <details ref={mobileListsRef} className={styles.mobileLists}>
+              <summary className={styles.mobileListsSummary}>
+                <Folder size={18} aria-hidden="true" className={styles.mobileListsIcon} />
+                <span>{selectedList ? `Список: ${selectedList.name}` : 'Мои списки'}</span>
+                <ChevronDown size={18} aria-hidden="true" className={styles.mobileListsChevron} />
+              </summary>
+
+              <ListNavigation
+                lists={lists}
+                counts={listCounts}
+                selectedListId={selectedListId}
+                onSelect={handleMobileListSelect}
+                onManage={openListEditor}
+              />
+
+              <button
+                type="button"
+                className={styles.mobileCreateList}
+                disabled={!canManageLists}
+                onClick={openListForm}
+              >
+                <Plus size={18} aria-hidden="true" />
+                Создать список
+              </button>
+            </details>
+          )}
           <div className={styles.workspaceHeader}>
             <h1 className={styles.title}>{currentTitle}</h1>
 

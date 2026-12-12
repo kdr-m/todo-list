@@ -160,7 +160,7 @@ function Calendar({
                 <span className={styles.dayNumber}>{day.day}</span>
 
                 <span className={styles.indicators} aria-hidden="true">
-                  {dayTasks.slice(0, 3).map((task) => (
+                  {dayTasks.slice(0, dayTasks.length > 3 ? 2 : 3).map((task) => (
                     <span
                       key={task.id}
                       className={styles.dot}
@@ -169,6 +169,7 @@ function Calendar({
                       }}
                     />
                   ))}
+                  {dayTasks.length > 3 && <span className={styles.more}>+</span>}
                 </span>
               </button>
             )

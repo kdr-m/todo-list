@@ -14,7 +14,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xxl) var(--radius-xxl) 0 0;
 
-  background: linear-gradient(145deg, #ffffff, #f5f2ff);
+  background: linear-gradient(145deg, #ffffff, #f7f5fc);
 
   color: var(--color-text-primary);
   box-shadow: var(--shadow-lg);
@@ -108,8 +108,8 @@
   display: grid;
   place-items: center;
 
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
 
   margin: 0 auto var(--space-4);
 
