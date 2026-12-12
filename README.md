@@ -1,75 +1,103 @@
-# React + TypeScript + Vite
+# Todo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive task management web application designed to make daily planning simple, intuitive, and enjoyable.
 
-Currently, two official plugins are available:
+Built with React and TypeScript, featuring a custom pastel design system, an interactive calendar, personalized task lists, and daily progress tracking.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Create, edit, delete, complete, and reopen tasks.
+- Add descriptions, due dates, and scheduled times.
+- Organize tasks into customizable lists.
+- Search tasks by title and description.
+- Filter active, today's, and completed tasks.
+- Automatically group tasks by due date.
+- Highlight overdue tasks.
+- Browse an interactive calendar and manage tasks for selected dates.
+- Track daily progress with a circular progress indicator.
+- View a daily schedule organized by time.
+- Automatically save tasks and lists using localStorage.
+- Use the application across mobile, tablet, and desktop devices.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- **React** — component-based user interface
+- **TypeScript** — static typing
+- **Vite** — development and build tooling
+- **CSS Modules** — component-scoped styling
+- **CSS Custom Properties** — design system and reusable style tokens
+- **Lucide React** — interface icons
+- **Fontsource / Manrope** — locally hosted typography
+- **localStorage** — client-side data persistence
+- **ESLint & Prettier** — code quality and formatting
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js 24 LTS (recommended)
+- npm
+- Git
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Installation
 
+Clone the repository:
+
+```bash
+git clone https://github.com/kdr-m/todo-list.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd todo-list
 ```
+
+Install dependencies:
+
+```bash
+npm ci
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
+
+## Available Scripts
+
+| Command           | Description                  |
+| ----------------- | ---------------------------- |
+| `npm run dev`     | Start the development server |
+| `npm run build`   | Create a production build    |
+| `npm run preview` | Preview the production build |
+| `npm run lint`    | Run ESLint                   |
+
+## Technical Highlights
+
+- Reusable React components and custom hooks.
+- Strict TypeScript configuration.
+- Responsive layouts using CSS Grid and Flexbox.
+- Custom design system with reusable color, spacing, and typography tokens.
+- Calendar implementation without external calendar libraries.
+- Native HTML dialog elements for modal interactions.
+- Keyboard navigation and visible focus states.
+- Local storage validation and error handling.
+- Backward compatibility with previously stored task data.
+- Optimized font assets using WOFF2 and Unicode subsets.
+- Automatic daily progress updates when the date changes.
+
+## Data Storage
+
+Tasks and custom lists are stored locally in the browser.
+
+The application does not require a backend, an account, or an external database. Data is specific to the current browser and is not synchronized across devices.
+
+## Author
+
+**Kadriya**
+
+[GitHub — kdr-m](https://github.com/kdr-m)
