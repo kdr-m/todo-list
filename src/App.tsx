@@ -76,6 +76,7 @@ function App() {
   const actionTask = tasks.find((task) => task.id === actionTaskId)
 
   const today = getLocalDate()
+  const initialTaskDate = view === 'calendar' ? selectedCalendarDate : view === 'today' ? today : ''
 
   const currentDate = new Intl.DateTimeFormat('ru-RU', {
     day: 'numeric',
@@ -233,6 +234,16 @@ function App() {
     closeForm()
     setSearchQuery('')
 
+    if (view === 'calendar') {
+      if (draft.dueDate) {
+        setSelectedCalendarDate(draft.dueDate)
+      } else {
+        handleViewChange('all')
+      }
+
+      return null
+    }
+
     if (isListView(view)) {
       if (draft.listId !== selectedListId) {
         handleViewChange(draft.listId ? `list:${draft.listId}` : 'all')
@@ -241,11 +252,7 @@ function App() {
       return null
     }
 
-    if (
-      view === 'completed' ||
-      view === 'calendar' ||
-      (view === 'today' && draft.dueDate !== today)
-    ) {
+    if (view === 'completed' || (view === 'today' && draft.dueDate !== today)) {
       setView('all')
     }
 
@@ -363,6 +370,7 @@ function App() {
               onDateChange={setSelectedCalendarDate}
               onToggle={toggleTask}
               onMenu={setActionTaskId}
+              onCreate={openForm}
             />
           )}
           {isSearching && view !== 'calendar' && (
@@ -445,7 +453,7 @@ function App() {
         <TaskForm
           key={editingTask?.id ?? 'new'}
           task={editingTask ?? undefined}
-          initialDate={view === 'today' ? today : ''}
+          initialDate={initialTaskDate}
           lists={lists}
           initialListId={selectedListId}
           onSave={handleSaveTask}

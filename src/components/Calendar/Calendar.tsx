@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 
 import Button from '../Button/Button'
 import TaskList from '../TaskList/TaskList'
@@ -27,6 +27,7 @@ interface CalendarProps {
   onDateChange: (date: string) => void
   onToggle: (id: string) => void
   onMenu: (id: string) => void
+  onCreate: () => void
 }
 
 const WEEKDAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
@@ -39,6 +40,7 @@ function Calendar({
   onDateChange,
   onToggle,
   onMenu,
+  onCreate,
 }: CalendarProps) {
   const days = getCalendarDays(selectedDate)
 
@@ -176,20 +178,25 @@ function Calendar({
 
       <section className={styles.daySection} aria-labelledby="selected-day-title">
         <div className={styles.dayHeader}>
-          <h2 id="selected-day-title" className={styles.dayTitle}>
-            {formatCalendarDay(selectedDate)}
-          </h2>
+          <div className={styles.dayInfo}>
+            <h2 id="selected-day-title" className={styles.dayTitle}>
+              {formatCalendarDay(selectedDate)}
+            </h2>
 
-          <span className={styles.taskCount}>Задач: {selectedTasks.length}</span>
+            <span className={styles.taskCount}>Задач: {selectedTasks.length}</span>
+          </div>
+
+          <Button variant="secondary" className={styles.createButton} onClick={onCreate}>
+            <Plus size={18} aria-hidden="true" />
+            Добавить задачу
+          </Button>
         </div>
 
         {selectedTasks.length === 0 ? (
           <div className={styles.empty}>
             <p className={styles.emptyTitle}>На этот день задач нет</p>
 
-            <p className={styles.emptyDescription}>
-              Здесь будут отображаться задачи, запланированные на выбранную дату
-            </p>
+            <p className={styles.emptyDescription}>Добавь задачу, чтобы запланировать этот день</p>
           </div>
         ) : (
           <div className={styles.taskSections}>

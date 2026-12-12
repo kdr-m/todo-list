@@ -333,3 +333,38 @@
     height: 6px;
   }
 }
+
+/* Selected day actions */
+
+.dayInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  min-width: 0;
+}
+
+.createButton {
+  flex-shrink: 0;
+
+  min-height: 44px;
+
+  white-space: nowrap;
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 480px) {
+  .dayHeader {
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .dayInfo {
+    flex-basis: 100%;
+  }
+
+  .createButton {
+    width: 100%;
+  }
+}
