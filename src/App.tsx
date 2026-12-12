@@ -22,7 +22,8 @@ import DailySchedule from './components/DailySchedule/DailySchedule'
 import { getDailyProgress } from './utils/progress'
 import { useTasks } from './hooks/useTasks'
 import { useLists } from './hooks/useLists'
-import { getLocalDate } from './utils/date'
+import { useToday } from './hooks/useToday'
+import { formatFullDate, getLocalDate } from './utils/date'
 
 import {
   groupTasksByDate,
@@ -78,21 +79,17 @@ function App() {
 
   const actionTask = tasks.find((task) => task.id === actionTaskId)
 
-  const today = getLocalDate()
+  const today = useToday()
   const dailyProgress = getDailyProgress(tasks, today)
   const initialTaskDate = view === 'calendar' ? selectedCalendarDate : view === 'today' ? today : ''
 
-  const currentDate = new Intl.DateTimeFormat('ru-RU', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-  }).format(new Date())
+  const currentDate = formatFullDate(new Date(`${today}T00:00:00`))
 
   // Task filtering
 
   const activeTasks = tasks.filter((task) => !task.completed)
-  const todayTasks = sortTasksByDate(activeTasks.filter((task) => task.dueDate === today))
-  const completedTasks = sortCompletedTasks(tasks.filter((task) => task.completed))
+  const todayTasks = activeTasks.filter((task) => task.dueDate === today)
+  const completedTasks = tasks.filter((task) => task.completed)
 
   const { lists, loadError: listsLoadError, addList, updateList, deleteList } = useLists()
 
@@ -121,14 +118,22 @@ function App() {
 
   // Search
 
-  const sectionTasks = isListView(view)
-    ? activeTasks.filter((task) => task.listId === selectedListId)
-    : {
-        all: activeTasks,
-        today: todayTasks,
-        completed: completedTasks,
-        calendar: [],
-      }[view]
+  function getSectionTasks(): Task[] {
+    if (isListView(view)) return activeTasks.filter((task) => task.listId === selectedListId)
+
+    switch (view) {
+      case 'all':
+        return activeTasks
+      case 'today':
+        return sortTasksByDate(todayTasks)
+      case 'completed':
+        return sortCompletedTasks(completedTasks)
+      case 'calendar':
+        return []
+    }
+  }
+
+  const sectionTasks = getSectionTasks()
 
   const visibleTasks = filterTasksByQuery(sectionTasks, searchQuery)
   const isSearching = searchQuery.trim().length > 0
@@ -343,6 +348,7 @@ function App() {
                 selectedListId={selectedListId}
                 onSelect={handleMobileListSelect}
                 onManage={openListEditor}
+                canManageLists={canManageLists}
               />
 
               <button

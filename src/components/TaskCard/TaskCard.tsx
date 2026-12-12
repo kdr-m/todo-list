@@ -29,10 +29,11 @@ function TaskCard({
   const checkboxId = useId()
   const detailsId = useId()
 
-  const formattedDate = task.dueDate ? formatTaskDate(task.dueDate) : null
-  const shouldShowDate = showDate && Boolean(formattedDate)
+  const formattedDate = showDate && task.dueDate ? formatTaskDate(task.dueDate) : null
+  const shouldShowDate = formattedDate !== null
 
-  const isOverdue = !task.completed && task.dueDate !== null && task.dueDate < getLocalDate()
+  const isOverdue =
+    showDate && !task.completed && task.dueDate !== null && task.dueDate < getLocalDate()
   const ListIconComponent = list ? LIST_ICONS[list.icon] : null
 
   return (
@@ -46,7 +47,7 @@ function TaskCard({
           className={styles.input}
           type="checkbox"
           checked={task.completed}
-          aria-label={`Отметить задачу: ${task.title}`}
+          aria-label={`Задача: ${task.title}`}
           onChange={() => onToggle(task.id)}
         />
 

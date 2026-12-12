@@ -1,22 +1,11 @@
 import type { Task } from '../types/task'
+import { isValidDate, isValidTime } from './date'
 
 const STORAGE_KEY = 'todo-app:tasks:v1'
 
 interface LoadTasksResult {
   tasks: Task[]
   error: string | null
-}
-
-function isValidDate(value: unknown): boolean {
-  if (typeof value !== 'string') return false
-
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    return false
-  }
-
-  const date = new Date(`${value}T00:00:00Z`)
-
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
 }
 
 function isTask(value: unknown): value is Task {
@@ -32,15 +21,28 @@ function isTask(value: unknown): value is Task {
     typeof task.description === 'string' &&
     typeof task.completed === 'boolean' &&
     (task.dueDate === null || isValidDate(task.dueDate)) &&
-    (task.dueTime === null ||
-      (typeof task.dueTime === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(task.dueTime))) &&
+    (task.dueTime === null || isValidTime(task.dueTime)) &&
     (task.listId === null || typeof task.listId === 'string') &&
-    Array.isArray(task.tagIds) &&
-    task.tagIds.every((id) => typeof id === 'string') &&
     typeof task.createdAt === 'string' &&
     typeof task.updatedAt === 'string' &&
     (task.completedAt === null || typeof task.completedAt === 'string')
   )
+}
+
+// Select only supported fields from storage; older v1 records may contain tagIds.
+function toTask(task: Task): Task {
+  return {
+    id: task.id,
+    title: task.title,
+    description: task.description,
+    completed: task.completed,
+    dueDate: task.dueDate,
+    dueTime: task.dueDate ? task.dueTime : null,
+    listId: task.listId,
+    createdAt: task.createdAt,
+    updatedAt: task.updatedAt,
+    completedAt: task.completedAt,
+  }
 }
 
 export function loadTasks(): LoadTasksResult {
@@ -65,7 +67,7 @@ export function loadTasks(): LoadTasksResult {
     }
 
     return {
-      tasks: parsed,
+      tasks: parsed.map(toTask),
       error: null,
     }
   } catch {
@@ -77,5 +79,7 @@ export function loadTasks(): LoadTasksResult {
 }
 
 export function saveTasks(tasks: Task[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+  // Keep the v1 wire format readable by previous releases. Tags were never editable.
+  const storedTasks = tasks.map((task) => ({ ...task, tagIds: [] }))
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(storedTasks))
 }

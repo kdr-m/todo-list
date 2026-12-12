@@ -102,6 +102,7 @@ function Navigation({
           selectedListId={selectedListId}
           onSelect={onListSelect}
           onManage={onManageList}
+          canManageLists={canManageLists}
         />
       </aside>
 

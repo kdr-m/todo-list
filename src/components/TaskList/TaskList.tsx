@@ -11,6 +11,8 @@ interface TaskListProps {
 }
 
 function TaskList({ tasks, onToggle, onMenu, lists }: TaskListProps) {
+  const listsById = new Map(lists.map((list) => [list.id, list]))
+
   return (
     <div className={styles.list}>
       {tasks.map((task) => (
@@ -19,7 +21,7 @@ function TaskList({ tasks, onToggle, onMenu, lists }: TaskListProps) {
           task={task}
           onToggle={onToggle}
           onMenu={onMenu}
-          list={lists.find((list) => list.id === task.listId)}
+          list={task.listId ? listsById.get(task.listId) : undefined}
         />
       ))}
     </div>

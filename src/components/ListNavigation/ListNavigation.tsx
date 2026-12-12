@@ -13,6 +13,7 @@ interface ListNavigationProps {
   selectedListId: string | null
   onSelect: (id: string) => void
   onManage: (id: string) => void
+  canManageLists: boolean
 }
 
 function ListNavigation({
@@ -21,6 +22,7 @@ function ListNavigation({
   selectedListId,
   onSelect,
   onManage,
+  canManageLists,
 }: ListNavigationProps) {
   return (
     <div className={styles.lists} role="group" aria-label="Мои списки">
@@ -54,6 +56,7 @@ function ListNavigation({
               type="button"
               className={styles.manageButton}
               aria-label={`Управление списком ${list.name}`}
+              disabled={!canManageLists}
               onClick={() => onManage(list.id)}
             >
               <EllipsisVertical size={18} aria-hidden="true" />

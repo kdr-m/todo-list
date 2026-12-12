@@ -8,7 +8,6 @@ export interface Task {
   dueTime: string | null
 
   listId: string | null
-  tagIds: string[]
 
   createdAt: string
   updatedAt: string

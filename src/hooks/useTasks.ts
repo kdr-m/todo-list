@@ -4,6 +4,18 @@ import type { Task, TaskDraft } from '../types/task'
 import type { ToastMessage } from '../types/toast'
 
 import { loadTasks, saveTasks } from '../utils/storage'
+import { isValidDate, isValidTime } from '../utils/date'
+
+function validateDraft(draft: TaskDraft): string | null {
+  if (!draft.title.trim()) return 'Введите название задачи'
+  if (draft.title.trim().length > 150) return 'Название не должно превышать 150 символов'
+  if (draft.description.trim().length > 2000) return 'Описание не должно превышать 2000 символов'
+  if (draft.dueDate !== null && !isValidDate(draft.dueDate)) return 'Введите корректную дату'
+  if (draft.dueTime !== null && (!draft.dueDate || !isValidTime(draft.dueTime))) {
+    return 'Введите корректное время и дату'
+  }
+  return null
+}
 
 export function useTasks() {
   const [data, setData] = useState(loadTasks)
@@ -55,6 +67,9 @@ export function useTasks() {
   }
 
   function addTask(draft: TaskDraft) {
+    const error = validateDraft(draft)
+    if (error) return error
+
     const now = new Date().toISOString()
 
     const newTask: Task = {
@@ -69,7 +84,6 @@ export function useTasks() {
       dueTime: draft.dueDate ? draft.dueTime : null,
 
       listId: draft.listId,
-      tagIds: [],
 
       createdAt: now,
       updatedAt: now,
@@ -101,6 +115,10 @@ export function useTasks() {
   }
 
   function updateTask(id: string, draft: TaskDraft) {
+    const error = validateDraft(draft)
+    if (error) return error
+    if (!tasks.some((task) => task.id === id)) return 'Задача не найдена'
+
     const now = new Date().toISOString()
 
     const nextTasks = tasks.map((task) => {
@@ -123,6 +141,8 @@ export function useTasks() {
   }
 
   function deleteTask(id: string) {
+    if (!tasks.some((task) => task.id === id)) return 'Задача не найдена'
+
     const nextTasks = tasks.filter((task) => task.id !== id)
 
     return commitTasks(nextTasks)
